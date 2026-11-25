@@ -1,0 +1,19 @@
+{
+  "train_file": "data/train.jsonl",
+  "train_sha256": "904c950387fb5005a6bf08219efb534a9803266dccaf0dfdf114a61c9c918db5",
+  "records": 194,
+  "decisions": {
+    "ISOLATE_HOST": 66,
+    "IGNORE": 67,
+    "BLOCK_IP": 61
+  },
+  "model": "unsloth/Qwen3.5-4B",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "epochs": 3.0,
+  "lr": 0.0002,
+  "seed": 20261125,
+  "final_train_loss": 0.1065,
+  "final_train_loss_source": "train-lora.log line 48: {'train_runtime': '536.5', 'train_samples_per_second': '1.074', 'train_steps_per_second': '0.134', 'train_loss': '0.1065', 'epoch': '3'}",
+  "final_train_loss_note": "train_loss is the Trainer's mean loss over the whole run, reported on the final summary line (epoch 3)"
+}

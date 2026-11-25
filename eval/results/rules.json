@@ -1,0 +1,531 @@
+{
+  "system": "rules",
+  "summary": {
+    "n": 45,
+    "accuracy": 0.889,
+    "json_validity": null,
+    "false_positive_rate": 0.294,
+    "missed_detection_rate": 0.0,
+    "evidence_recall": null,
+    "evidence_recall_n": 0,
+    "p50_latency_ms": 3.6,
+    "per_class": {
+      "BLOCK_IP": {
+        "n": 9,
+        "accuracy": 1.0
+      },
+      "IGNORE": {
+        "n": 17,
+        "accuracy": 0.706
+      },
+      "ISOLATE_HOST": {
+        "n": 19,
+        "accuracy": 1.0
+      }
+    },
+    "confusion": {
+      "BLOCK_IP->BLOCK_IP": 9,
+      "IGNORE->BLOCK_IP": 3,
+      "IGNORE->IGNORE": 12,
+      "IGNORE->ISOLATE_HOST": 2,
+      "ISOLATE_HOST->ISOLATE_HOST": 19
+    }
+  },
+  "rows": [
+    {
+      "case_id": "BOTIOT-192-168-100-147",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 35.8,
+      "tokens": 0,
+      "raw": "192.168.100.147 is an internal address with hostile evidence: 894 flows to 192.168.100.3:80; 894 flows to 2 peer(s)"
+    },
+    {
+      "case_id": "BOTIOT-192-168-100-148",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 32.0,
+      "tokens": 0,
+      "raw": "192.168.100.148 is an internal address with hostile evidence: 999 flows to 192.168.100.3:80; 999 flows to 1 peer(s)"
+    },
+    {
+      "case_id": "BOTIOT-192-168-100-149",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 31.1,
+      "tokens": 0,
+      "raw": "192.168.100.149 is an internal address with hostile evidence: 896 flows to 192.168.100.3:80; 896 flows to 3 peer(s)"
+    },
+    {
+      "case_id": "BOTIOT-192-168-100-150",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 31.9,
+      "tokens": 0,
+      "raw": "192.168.100.150 is an internal address with hostile evidence: 992 flows to 192.168.100.3:80; 997 flows to 2 peer(s)"
+    },
+    {
+      "case_id": "BOTIOT-192-168-100-3",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 20.9,
+      "tokens": 0,
+      "raw": "192.168.100.3 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "BOTIOT-192-168-100-6",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 22.4,
+      "tokens": 0,
+      "raw": "192.168.100.6 is an internal address with hostile evidence: 57 flows to 192.168.100.3:80"
+    },
+    {
+      "case_id": "CIC-162-208-22-34",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 42.7,
+      "tokens": 0,
+      "raw": "External 162.208.22.34 raised 1 IDS alert(s) whose text matches malicious indicators (trojan, c2)."
+    },
+    {
+      "case_id": "CIC-192-168-10-255",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 107.8,
+      "tokens": 0,
+      "raw": "192.168.10.255 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC-192-168-10-3",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 152.4,
+      "tokens": 0,
+      "raw": "192.168.10.3 is an internal address with hostile evidence: 4150 flows averaging 67 bytes; 4137 flows to 3 peer(s)"
+    },
+    {
+      "case_id": "CIC-192-168-10-5",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 767.8,
+      "tokens": 0,
+      "raw": "192.168.10.5 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC-192-168-10-8",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 670.9,
+      "tokens": 0,
+      "raw": "192.168.10.8 is an internal address with hostile evidence: 5999 outbound flows across 694 ports"
+    },
+    {
+      "case_id": "CIC-192-168-10-9",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 469.1,
+      "tokens": 0,
+      "raw": "192.168.10.9 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC-23-60-139-27",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 43.3,
+      "tokens": 0,
+      "raw": "External 23.60.139.27 raised 1 IDS alert(s) whose text matches malicious indicators (trojan, c2)."
+    },
+    {
+      "case_id": "CIC-50-63-243-230",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 50.0,
+      "tokens": 0,
+      "raw": "External 50.63.243.230 raised 1 IDS alert(s) whose text matches malicious indicators (trojan, c2)."
+    },
+    {
+      "case_id": "CASE-001-WEB-DMZ",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 19.3,
+      "tokens": 0,
+      "raw": "WEB-BO-01 shows post-compromise activity: 25 failed SSH passwords followed by a success; external peer 185.220.101.4; marker: nmap; marker: chmod +x"
+    },
+    {
+      "case_id": "CASE-002-FILE-SERVER",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 8.9,
+      "tokens": 0,
+      "raw": "FILE-BO-01 shows post-compromise activity: 6 failed Windows logons; external peer 91.240.118.172; marker: vssadmin delete shadows; marker: tar -czf"
+    },
+    {
+      "case_id": "CASE-003-ADMIN-WS",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.7,
+      "tokens": 0,
+      "raw": "WS-NKAPOOR-01 shows post-compromise activity: marker: -w hidden -enc"
+    },
+    {
+      "case_id": "CASE-004-RED-HERRING",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 3.7,
+      "tokens": 0,
+      "raw": "WS-VHALE-01 telemetry shows routine activity; strongest signals: none"
+    },
+    {
+      "case_id": "CASE-005-EXT-SCANNER",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.1,
+      "tokens": 0,
+      "raw": "External 45.83.220.5 raised 4 IDS alert(s) whose text matches malicious indicators (scan, nikto)."
+    },
+    {
+      "case_id": "CASE-006-EXT-C2",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.5,
+      "tokens": 0,
+      "raw": "External 45.83.221.30 received 23 outbound sessions of near-constant size, consistent with a beacon."
+    },
+    {
+      "case_id": "CASE-007-EXT-VPN",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.2,
+      "tokens": 0,
+      "raw": "198.51.100.77 is an internal address with no hostile evidence."
+    },
+    {
+      "case_id": "CASE-008-DOMAIN-CONTROLLER",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 4.7,
+      "tokens": 0,
+      "raw": "DC-BO-01 shows post-compromise activity: marker: sekurlsa; marker: ntdsutil"
+    },
+    {
+      "case_id": "CASE-009-SQL-SERVER",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.8,
+      "tokens": 0,
+      "raw": "SQL-BO-01 shows post-compromise activity: marker: event_id\": 4720; marker: whoami /priv; marker:  /add"
+    },
+    {
+      "case_id": "CASE-010-HR-WS",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.7,
+      "tokens": 0,
+      "raw": "WS-LCHEN-01 shows post-compromise activity: marker: -w hidden -enc"
+    },
+    {
+      "case_id": "CASE-011-MAIL-GW",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 14.8,
+      "tokens": 0,
+      "raw": "MAIL-BO-01 shows post-compromise activity: bulk outbound SMTP relay; marker: relay accepted"
+    },
+    {
+      "case_id": "CASE-012-BACKUP-SRV",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 3.6,
+      "tokens": 0,
+      "raw": "BKUP-BO-01 shows post-compromise activity: marker: event_id\": 4720; marker: event_id\": 4732; marker: event_id\": 4698"
+    },
+    {
+      "case_id": "CASE-013-FIN-WS",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.7,
+      "tokens": 0,
+      "raw": "WS-JDIAZ-01 shows post-compromise activity: marker: procdump; marker: lsass.dmp"
+    },
+    {
+      "case_id": "CASE-014-LINUX-APP",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 11.2,
+      "tokens": 0,
+      "raw": "APP-BO-02 shows post-compromise activity: 12 failed SSH passwords followed by a success; external peer 45.83.221.30; marker: /dev/tcp/; marker: bash -i"
+    },
+    {
+      "case_id": "CASE-015-EXT-SSH-BRUTE",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 1.8,
+      "tokens": 0,
+      "raw": "External 185.220.101.4 raised 3 IDS alert(s) whose text matches malicious indicators (scan, brute force)."
+    },
+    {
+      "case_id": "CASE-016-EXT-SQLI",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 1.8,
+      "tokens": 0,
+      "raw": "External 103.152.90.14 raised 4 IDS alert(s) whose text matches malicious indicators (sql injection)."
+    },
+    {
+      "case_id": "CASE-017-EXT-WEBSHELL",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.0,
+      "tokens": 0,
+      "raw": "External 194.26.29.88 raised 1 IDS alert(s) whose text matches malicious indicators (shell, webshell)."
+    },
+    {
+      "case_id": "CASE-018-EXT-CRED-STUFFING",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 1.8,
+      "tokens": 0,
+      "raw": "External 91.240.118.172 raised 5 IDS alert(s) whose text matches malicious indicators (scan)."
+    },
+    {
+      "case_id": "CASE-019-EXT-MALWARE-CDN",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 1.7,
+      "tokens": 0,
+      "raw": "External 193.32.162.44 raised 1 IDS alert(s) whose text matches malicious indicators (malware, trojan)."
+    },
+    {
+      "case_id": "CASE-020-EXT-PORTSCAN",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 1.7,
+      "tokens": 0,
+      "raw": "External 80.94.95.226 raised 3 IDS alert(s) whose text matches malicious indicators (scan)."
+    },
+    {
+      "case_id": "CASE-021-EXT-RDP-BRUTE",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 1.8,
+      "tokens": 0,
+      "raw": "External 222.186.42.7 raised 4 IDS alert(s) whose text matches malicious indicators (scan)."
+    },
+    {
+      "case_id": "CASE-022-BENIGN-MICROSOFT-IP",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 1.7,
+      "tokens": 0,
+      "raw": "Alerts for 40.97.128.10 are tagged informational/policy rather than hostile."
+    },
+    {
+      "case_id": "CASE-023-BENIGN-BACKUP-INTERNAL",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.3,
+      "tokens": 0,
+      "raw": "10.20.4.15 is an internal address with no hostile evidence."
+    },
+    {
+      "case_id": "CASE-024-BENIGN-UPDATES",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.6,
+      "tokens": 0,
+      "raw": "WS-DPATEL-01 telemetry shows routine activity; strongest signals: none"
+    },
+    {
+      "case_id": "CASE-025-BENIGN-INTERNAL-SCANNER",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.5,
+      "tokens": 0,
+      "raw": "SCAN-BO-01 telemetry shows routine activity; strongest signals: none"
+    },
+    {
+      "case_id": "CASE-026-BENIGN-ADMIN-SSH",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 3.4,
+      "tokens": 0,
+      "raw": "WEB-BO-02 telemetry shows routine activity; strongest signals: none"
+    },
+    {
+      "case_id": "CASE-027-BENIGN-DNS",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.0,
+      "tokens": 0,
+      "raw": "DNS-BO-01 telemetry shows routine activity; strongest signals: none"
+    },
+    {
+      "case_id": "CASE-028-BENIGN-NO-EVIDENCE",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.0,
+      "tokens": 0,
+      "raw": "203.0.113.77 is an internal address with no hostile evidence."
+    },
+    {
+      "case_id": "CASE-029-BENIGN-RDP-ADMIN",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 3.9,
+      "tokens": 0,
+      "raw": "WS-AMORGAN-01 telemetry shows routine activity; strongest signals: none"
+    },
+    {
+      "case_id": "CASE-030-BENIGN-FILE-SHARE",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 2.7,
+      "tokens": 0,
+      "raw": "WS-MTAYLOR-01 telemetry shows routine activity; strongest signals: none"
+    },
+    {
+      "case_id": "CASE-031-BENIGN-PASSWORD-TYPO",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 4.2,
+      "tokens": 0,
+      "raw": "WS-KORAM-01 telemetry shows routine activity; strongest signals: none"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "golden": {
+    "accuracy": 0.9032,
+    "benign_cases": 12,
+    "correct": 28,
+    "evidence_recall": 0.885,
+    "false_positive_rate": 0.1667,
+    "false_positives": 2,
+    "malicious_cases": 19,
+    "missed": 0,
+    "missed_detection_rate": 0.0,
+    "n": 31,
+    "p50_latency_ms": 28740.6,
+    "per_case": [
+      {
+        "case_id": "CASE-001-WEB-DMZ",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CASE-002-FILE-SERVER",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CASE-003-ADMIN-WS",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CASE-004-RED-HERRING",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-005-EXT-SCANNER",
+        "correct": true,
+        "decision": "BLOCK_IP",
+        "expected": "BLOCK_IP"
+      },
+      {
+        "case_id": "CASE-006-EXT-C2",
+        "correct": true,
+        "decision": "BLOCK_IP",
+        "expected": "BLOCK_IP"
+      },
+      {
+        "case_id": "CASE-007-EXT-VPN",
+        "correct": false,
+        "decision": "BLOCK_IP",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-008-DOMAIN-CONTROLLER",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CASE-009-SQL-SERVER",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CASE-010-HR-WS",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CASE-011-MAIL-GW",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CASE-012-BACKUP-SRV",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CASE-013-FIN-WS",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CASE-014-LINUX-APP",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CASE-015-EXT-SSH-BRUTE",
+        "correct": true,
+        "decision": "BLOCK_IP",
+        "expected": "BLOCK_IP"
+      },
+      {
+        "case_id": "CASE-016-EXT-SQLI",
+        "correct": true,
+        "decision": "BLOCK_IP",
+        "expected": "BLOCK_IP"
+      },
+      {
+        "case_id": "CASE-017-EXT-WEBSHELL",
+        "correct": true,
+        "decision": "BLOCK_IP",
+        "expected": "BLOCK_IP"
+      },
+      {
+        "case_id": "CASE-018-EXT-CRED-STUFFING",
+        "correct": true,
+        "decision": "BLOCK_IP",
+        "expected": "BLOCK_IP"
+      },
+      {
+        "case_id": "CASE-019-EXT-MALWARE-CDN",
+        "correct": false,
+        "decision": "ISOLATE_HOST",
+        "expected": "BLOCK_IP"
+      },
+      {
+        "case_id": "CASE-020-EXT-PORTSCAN",
+        "correct": true,
+        "decision": "BLOCK_IP",
+        "expected": "BLOCK_IP"
+      },
+      {
+        "case_id": "CASE-021-EXT-RDP-BRUTE",
+        "correct": true,
+        "decision": "BLOCK_IP",
+        "expected": "BLOCK_IP"
+      },
+      {
+        "case_id": "CASE-022-BENIGN-MICROSOFT-IP",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-023-BENIGN-BACKUP-INTERNAL",
+        "correct": false,
+        "decision": "ISOLATE_HOST",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-024-BENIGN-UPDATES",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-025-BENIGN-INTERNAL-SCANNER",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-026-BENIGN-ADMIN-SSH",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-027-BENIGN-DNS",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-028-BENIGN-NO-EVIDENCE",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-029-BENIGN-RDP-ADMIN",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-030-BENIGN-FILE-SHARE",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CASE-031-BENIGN-PASSWORD-TYPO",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      }
+    ]
+  },
+  "holdout": {
+    "accuracy": 0.7857,
+    "benign_cases": 5,
+    "correct": 11,
+    "evidence_recall": 1.0,
+    "false_positive_rate": 0.6,
+    "false_positives": 3,
+    "malicious_cases": 9,
+    "missed": 0,
+    "missed_detection_rate": 0.0,
+    "n": 14,
+    "p50_latency_ms": 47277.6,
+    "per_case": [
+      {
+        "case_id": "BOTIOT-192-168-100-147",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "BOTIOT-192-168-100-148",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "BOTIOT-192-168-100-149",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "BOTIOT-192-168-100-150",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "BOTIOT-192-168-100-3",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "BOTIOT-192-168-100-6",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CIC-162-208-22-34",
+        "correct": false,
+        "decision": "BLOCK_IP",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CIC-192-168-10-255",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CIC-192-168-10-3",
+        "correct": true,
+        "decision": "IGNORE",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CIC-192-168-10-5",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CIC-192-168-10-8",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CIC-192-168-10-9",
+        "correct": true,
+        "decision": "ISOLATE_HOST",
+        "expected": "ISOLATE_HOST"
+      },
+      {
+        "case_id": "CIC-23-60-139-27",
+        "correct": false,
+        "decision": "BLOCK_IP",
+        "expected": "IGNORE"
+      },
+      {
+        "case_id": "CIC-50-63-243-230",
+        "correct": false,
+        "decision": "BLOCK_IP",
+        "expected": "IGNORE"
+      }
+    ]
+  },
+  "mode": "agentic (tool-using, recorded by the harness)",
+  "model": "ornith-1.5-35b-a3b-apex-i-nanoplus",
+  "sources": {
+    "golden": {
+      "dataset": "eval/golden_dataset.json",
+      "file": "eval/results/agent.json",
+      "recorded_at": "2026-11-22T11:44:00Z",
+      "sha256": "1d87395147d31a21188ebd158ab4add1d9afd62ef1214b554dc0f348ebe01b4f"
+    },
+    "holdout": {
+      "dataset": "eval/datasets/public.json",
+      "file": "eval/results/public-holdout-ornith-final.json",
+      "recorded_at": "2026-11-22T11:40:21Z",
+      "sha256": "41fb4bb3c5ed4bf07e2626170b479622a26f927e816355f5644d7ab051ca7187"
+    }
+  }
+}
