@@ -1,0 +1,43 @@
+name: adversarial
+
+on:
+  push:
+  pull_request:
+
+# Harness checkout policy (read before changing the ai-triage-agent step):
+#
+# The ai-triage-agent checkout below follows that repo's DEFAULT BRANCH on
+# purpose. The two repos co-evolve: the rules baseline (agent/rules.py) that
+# sections 2 and 4 exercise lives in the harness. If a harness change shifts
+# the rules baseline, this job SHOULD fail loudly. That failure is the drift
+# catch, not a maintenance burden, so do not pin a SHA or tag to make it go
+# green. Fix the drift in whichever repo moved.
+#
+# The harness setup is deterministic and model-free. Per the harness README,
+# `python -m eval.corpus_build` renders eval/corpus/scenarios.json through the
+# real parsers and rebuilds the gitignored data/cases/ and
+# data/processed/triage.db from scratch. No network, model or API key needed.
+
+jobs:
+  adversarial:
+    runs-on: ubuntu-latest
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out ai-triage-agent harness (default branch)
+        uses: actions/checkout@v4
+        with:
+          repository: tfwe/ai-triage-agent
+          path: ai-triage-agent
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install harness requirements
+        run: python -m pip install -r ai-triage-agent/requirements.txt
+      - name: Rebuild harness corpus (deterministic, model-free)
+        working-directory: ai-triage-agent
+        run: python -m eval.corpus_build
+      - name: Adversarial contract check
+        run: python3 scripts/adversarial_check.py --harness-root ai-triage-agent
