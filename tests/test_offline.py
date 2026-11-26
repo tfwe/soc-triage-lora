@@ -268,3 +268,102 @@ def test_synthetic_quotes_pass_character_ban():
 def test_eval_max_new_tokens_is_512():
     src = open("eval_lora.py", encoding="utf-8").read()
     assert "max_new_tokens=512" in src
+
+
+# ---- OOD invariants helpers (scripts/adversarial_check.py section 5) ----
+_SCRIPTS = os.path.join(REPO, "scripts")
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+import adversarial_check as ac  # noqa: E402
+
+
+def _ood_rec(cid, dec, tgt, flows_total=4000, internal=None):
+    from build_dataset import is_internal
+    stats = {"flows_total": flows_total,
+             "target_is_internal": is_internal(tgt) if internal is None else internal}
+    return {"case_id": cid, "target": tgt, "expected_decision": dec,
+            "messages": [{"role": "system", "content": "s"},
+                         {"role": "user", "content": json.dumps({"stats": stats})}]}
+
+
+def test_special_use_reason_flags_each_class():
+    assert ac.special_use_reason("224.0.0.1") == "multicast"
+    assert ac.special_use_reason("127.0.0.1") == "loopback"
+    assert ac.special_use_reason("169.254.1.1") == "link-local"
+    assert ac.special_use_reason("0.0.0.0") == "unspecified"
+    assert ac.special_use_reason("240.0.0.1") == "reserved"
+    assert ac.special_use_reason("8.8.8.8") is None
+    assert ac.special_use_reason("10.1.2.3") is None  # private is internal, not special-use
+    assert ac.special_use_reason("not-an-ip") is None
+
+
+def test_rules_ood_problems_recomputes_from_rows():
+    rows = [{"case_id": f"c{i}", "correct": i % 2 == 0} for i in range(4)]
+    good = {"summary": {"n": 4, "accuracy": 0.5, "confusion": {"a": 2, "b": 2}}, "rows": rows}
+    assert ac.rules_ood_problems(good, 4) == []
+    bad_acc = {"summary": {"n": 4, "accuracy": 0.75, "confusion": {"a": 4}}, "rows": rows}
+    assert any("accuracy" in p for p in ac.rules_ood_problems(bad_acc, 4))
+    bad_conf = {"summary": {"n": 4, "accuracy": 0.5, "confusion": {"a": 3}}, "rows": rows}
+    assert any("confusion" in p for p in ac.rules_ood_problems(bad_conf, 4))
+    assert any("eval record count" in p for p in ac.rules_ood_problems(good, 5))
+
+
+def test_ood_problems_clean_fixture_passes():
+    recs = [
+        _ood_rec("a1", "BLOCK_IP", "203.0.113.5"),
+        _ood_rec("a2", "ISOLATE_HOST", "198.51.100.9"),
+        _ood_rec("a3", "IGNORE", "10.0.0.7"),
+        _ood_rec("a4", "IGNORE", "203.0.113.200"),
+    ]
+    # 4 records, not 42: patch the count constant for this fixture only.
+    manifest = [{"id": r["case_id"], "expected_decision": r["expected_decision"],
+                 "target_identifier": r["target"]} for r in recs]
+    orig = ac.OOD_N
+    ac.OOD_N = 4
+    try:
+        problems, _ = ac.ood_problems(recs, manifest, [], [])
+    finally:
+        ac.OOD_N = orig
+    assert problems == [], problems
+
+
+def test_ood_problems_catches_oracle_and_cap_and_overlap():
+    recs = [
+        _ood_rec("a2", "BLOCK_IP", "203.0.113.5", flows_total=4000),
+        _ood_rec("a1", "ISOLATE_HOST", "198.51.100.9", flows_total=3999),
+        _ood_rec("a3", "IGNORE", "10.0.0.7", internal=False),  # wrong oracle value
+        _ood_rec("a4", "IGNORE", "203.0.113.200"),
+    ]
+    manifest = [{"id": r["case_id"], "expected_decision": r["expected_decision"],
+                 "target_identifier": r["target"]} for r in recs]
+    train = [{"case_id": "a4", "target": "203.0.113.200"}]
+    orig = ac.OOD_N
+    ac.OOD_N = 4
+    try:
+        problems, _ = ac.ood_problems(recs, manifest, train, [])
+    finally:
+        ac.OOD_N = orig
+    text = " | ".join(problems)
+    assert "not sorted" in text
+    assert "flows_total not constant" in text
+    assert "target_is_internal=False" in text
+    assert "case_id overlap" in text and "target overlap" in text
+
+
+def test_ood_problems_flags_special_use_and_missing_location():
+    recs = [
+        _ood_rec("b1", "BLOCK_IP", "224.0.0.251"),
+        _ood_rec("b2", "ISOLATE_HOST", "198.51.100.9"),
+        _ood_rec("b3", "IGNORE", "10.1.1.1"),
+    ]
+    manifest = [{"id": r["case_id"], "expected_decision": r["expected_decision"],
+                 "target_identifier": r["target"]} for r in recs]
+    orig = ac.OOD_N
+    ac.OOD_N = 3
+    try:
+        problems, _ = ac.ood_problems(recs, manifest, [], [])
+    finally:
+        ac.OOD_N = orig
+    text = " | ".join(problems)
+    assert "special-use" in text
+    assert "lacks both locations" in text
