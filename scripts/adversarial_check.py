@@ -3,11 +3,17 @@
 
 Run from the repo root:  python3 scripts/adversarial_check.py
 
-Four sections, each printing one PASS or FAIL verdict line:
+Five sections, each printing one PASS or FAIL verdict line:
   1. DATA INVARIANTS    committed data/train.jsonl and data/eval.jsonl
   2. TOY END-TO-END     gen_scenarios.py -> eval_lora.py --system rules, in a temp dir
   3. RESULT CORROBORATION  eval/results/rules.json vs eval/results/summary.md
   4. SELF-CHECK        the toy run produced rows and all three classes (non-vacuous)
+  5. OOD INVARIANTS    committed data/ood-eval.jsonl, data/ood-cases.json and
+                       eval/results/rules-ood.json. Committed artifacts only, no
+                       raw CSVs and no rebuild, so it runs on CI. Checks the OOD
+                       contract: class coverage, split disjointness, no
+                       internal/external oracle, a label-blind flows_total cap,
+                       no special-use targets, and rules-ood result consistency.
 
 Exit status is non-zero if any section FAILs.
 
@@ -311,6 +317,206 @@ def section_result_corroboration() -> None:
     emit(name, not problems, info + problems)
 
 
+# ---------------------------------------------------------------- section 5
+OOD_EVAL = os.path.join(REPO, "data", "ood-eval.jsonl")
+OOD_CASES = os.path.join(REPO, "data", "ood-cases.json")
+RULES_OOD = os.path.join(REPO, "eval", "results", "rules-ood.json")
+OOD_N = 42
+OOD_CLASSES = LEGAL
+
+
+def special_use_reason(target: str) -> str | None:
+    """Return why an IP literal is special-use, or None if it is ordinary."""
+    import ipaddress
+
+    try:
+        addr = ipaddress.ip_address(target)
+    except ValueError:
+        return None
+    if addr.is_multicast:
+        return "multicast"
+    if addr.is_loopback:
+        return "loopback"
+    if addr.is_link_local:
+        return "link-local"
+    if addr.is_unspecified:
+        return "unspecified"
+    if addr.is_reserved:
+        return "reserved"
+    return None
+
+
+def stats_of(record: dict) -> dict:
+    """The rendered stats object from messages[1].content (a JSON string)."""
+    return json.loads(record["messages"][1]["content"])["stats"]
+
+
+def rules_ood_problems(rj: dict, n_expected: int) -> list[str]:
+    """Recompute rules-ood.json consistency from rows; no hardcoded figures."""
+    problems: list[str] = []
+    s = rj.get("summary", {})
+    rows = rj.get("rows", [])
+    if s.get("n") != n_expected:
+        problems.append(f"summary.n={s.get('n')} != eval record count {n_expected}")
+    if len(rows) != s.get("n"):
+        problems.append(f"len(rows)={len(rows)} != summary.n={s.get('n')}")
+    correct = sum(1 for r in rows if r.get("correct"))
+    if rows:
+        want = round(correct / len(rows), 3)
+        if s.get("accuracy") != want:
+            problems.append(f"accuracy {s.get('accuracy')} != round({correct}/{len(rows)}, 3) = {want}")
+    conf = s.get("confusion", {})
+    if sum(conf.values()) != s.get("n"):
+        problems.append(f"confusion sums to {sum(conf.values())} != summary.n={s.get('n')}")
+    return problems
+
+
+def ood_problems(records: list[dict], manifest: list[dict], train: list[dict], evalr: list[dict]) -> tuple[list[str], list[str]]:
+    """Return (problems, info) for the committed OOD artifacts. Pure function."""
+    from build_dataset import is_internal
+
+    problems: list[str] = []
+    info: list[str] = []
+
+    # (b) count, legal labels, class coverage
+    if len(records) != OOD_N:
+        problems.append(f"{len(records)} records, expected {OOD_N}")
+    bad = sorted({str(r.get("expected_decision")) for r in records} - set(OOD_CLASSES))
+    if bad:
+        problems.append(f"illegal expected_decision values: {bad}")
+    balance = Counter(r.get("expected_decision") for r in records)
+    info.append("ood class balance: " + ", ".join(f"{c}={balance.get(c, 0)}" for c in OOD_CLASSES))
+    for c in OOD_CLASSES:
+        if balance.get(c, 0) == 0:
+            problems.append(f"ood has no {c} cases")
+
+    # (c) ordering, uniqueness, manifest <-> eval id parity
+    ids = [r.get("case_id") for r in records]
+    if ids != sorted(ids):
+        problems.append("case_ids are not sorted")
+    dup = sorted(c for c, n in Counter(ids).items() if n > 1)
+    if dup:
+        problems.append(f"duplicate case_ids: {dup[:5]}")
+    man_ids = [m.get("id") for m in manifest]
+    if sorted(man_ids) != sorted(ids):
+        only_m = sorted(set(man_ids) - set(ids))[:5]
+        only_e = sorted(set(ids) - set(man_ids))[:5]
+        problems.append(f"manifest ids != eval case_ids (manifest-only {only_m}, eval-only {only_e})")
+    if len(man_ids) != len(set(man_ids)):
+        problems.append("manifest has duplicate ids")
+    by_id = {m.get("id"): m for m in manifest}
+    for r in records:
+        m = by_id.get(r.get("case_id"))
+        if m and m.get("expected_decision") != r.get("expected_decision"):
+            problems.append(f"{r.get('case_id')}: manifest decision != eval decision")
+
+    # (d) split disjointness, against train and eval
+    train_ids = {r.get("case_id") for r in train}
+    eval_ids = {r.get("case_id") for r in evalr}
+    train_tgts = {r.get("target") for r in train}
+    eval_tgts = {r.get("target") for r in evalr}
+    id_overlap = sorted(set(ids) & (train_ids | eval_ids))
+    tgt_overlap = sorted({r.get("target") for r in records} & (train_tgts | eval_tgts))
+    if id_overlap:
+        problems.append(f"case_id overlap with train/eval: {id_overlap[:5]}")
+    if tgt_overlap:
+        problems.append(f"target overlap with train/eval: {tgt_overlap[:5]}")
+    info.append(f"split overlap: case_id={len(id_overlap)}, target={len(tgt_overlap)}")
+
+    # (e) IGNORE split has both locations; rendered stats match the renderer's oracle
+    ignore = [r for r in records if r.get("expected_decision") == "IGNORE"]
+    ign_int = sum(1 for r in ignore if is_internal(r.get("target", "")))
+    ign_ext = len(ignore) - ign_int
+    info.append(f"IGNORE internal={ign_int}, external={ign_ext}")
+    if ign_int == 0 or ign_ext == 0:
+        problems.append(f"IGNORE lacks both locations (internal={ign_int}, external={ign_ext})")
+    for r in records:
+        tgt = r.get("target", "")
+        try:
+            st = stats_of(r)
+        except (KeyError, IndexError, TypeError, ValueError) as exc:
+            problems.append(f"{r.get('case_id')}: cannot read stats: {exc}")
+            continue
+        if st.get("target_is_internal") != is_internal(tgt):
+            problems.append(
+                f"{r.get('case_id')}: stats.target_is_internal={st.get('target_is_internal')} "
+                f"!= is_internal({tgt})={is_internal(tgt)}"
+            )
+
+    # (f) label-blind constant cap
+    totals = set()
+    for r in records:
+        try:
+            totals.add(stats_of(r).get("flows_total"))
+        except (KeyError, IndexError, TypeError, ValueError):
+            totals.add("<unreadable>")  # already reported under (e)
+    if len(totals) != 1:
+        problems.append(f"flows_total not constant across records: {sorted(map(str, totals))[:5]}")
+    else:
+        info.append(f"flows_total constant = {next(iter(totals))}")
+
+    # (g) no special-use targets, in records or manifest
+    special = [(r.get("case_id"), r.get("target"), special_use_reason(r.get("target", ""))) for r in records]
+    special += [(m.get("id"), m.get("target_identifier"), special_use_reason(m.get("target_identifier", "")))
+                for m in manifest]
+    special = [s for s in special if s[2]]
+    if special:
+        problems.append(f"special-use targets: {special[:5]}")
+
+    return problems, info
+
+
+def _import_renderer():
+    """Import build_dataset.is_internal from the repo root (the oracle for section 5)."""
+    if REPO not in sys.path:
+        sys.path.insert(0, REPO)
+    prev = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True  # keep the checkout free of __pycache__
+    try:
+        import build_dataset  # noqa: F401
+    finally:
+        sys.dont_write_bytecode = prev
+
+
+def section_ood_invariants() -> None:
+    name = "5 OOD invariants"
+    problems: list[str] = []
+    info: list[str] = []
+    try:
+        _import_renderer()
+    except ImportError as exc:
+        emit(name, False, [f"cannot import build_dataset.is_internal oracle: {exc}"])
+        return
+    try:
+        records = load_jsonl(OOD_EVAL)
+        with open(OOD_CASES, encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        with open(RULES_OOD, encoding="utf-8") as fh:
+            rj = json.load(fh)
+        train = load_jsonl(TRAIN)
+        evalr = load_jsonl(EVAL)
+    except (OSError, ValueError) as exc:
+        emit(name, False, [f"cannot load OOD artifacts: {exc}"])
+        return
+    if not isinstance(manifest, list):
+        emit(name, False, ["data/ood-cases.json is not a list"])
+        return
+
+    info.append(f"ood-eval={len(records)} records, manifest={len(manifest)} entries")
+    p, i = ood_problems(records, manifest, train, evalr)
+    problems += p
+    info += i
+
+    # (h) rules-ood.json corroborates the record count and recomputes from rows
+    rp = rules_ood_problems(rj, len(records))
+    problems += rp
+    rows = rj.get("rows", [])
+    if {r.get("case_id") for r in rows} != {r.get("case_id") for r in records}:
+        problems.append("rules-ood rows case_ids != ood-eval case_ids")
+    info.append(f"rules-ood rows={len(rows)}, summary.n={rj.get('summary', {}).get('n')}")
+    emit(name, not problems, info + ["problem: " + x for x in problems])
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Adversarial contract check (see module docstring).")
     ap.add_argument("--harness-root", default=None,
@@ -347,15 +553,19 @@ def main(argv: list[str] | None = None) -> int:
         section_toy_e2e(tmp, harness, state)
         section_result_corroboration()
         section_self_check(state)
+        section_ood_invariants()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"elapsed {time.monotonic() - t0:.1f}s")
     failed = [k for k, v in verdicts.items() if not v]
-    missing = {"1 data invariants", "2 toy end-to-end", "3 result corroboration", "4 self-check"} - set(verdicts)
+    missing = {
+        "1 data invariants", "2 toy end-to-end", "3 result corroboration",
+        "4 self-check", "5 OOD invariants",
+    } - set(verdicts)
     if failed or missing:
         print(f"RESULT: FAIL ({', '.join(failed + sorted(missing))})")
         return 1
-    print("RESULT: PASS (all four sections)")
+    print("RESULT: PASS (all five sections)")
     return 0
 
 
