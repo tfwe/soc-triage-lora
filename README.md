@@ -18,7 +18,7 @@ Results are from `eval/results/summary.md` on 45 held-out eval cases.
 
 | System | N | Accuracy | JSON validity | Evidence recall | False-positive rate | Missed detections | p50 latency |
 |---|---|---|---|---|---|---|---|
-| LoRA (Qwen3.5-4B + adapter) | 45 | 77.8% | 100.0% | 87.8% | 29.4% | 17.9% | 4.0s |
+| LoRA (Qwen3.5-4B + adapter) | 45 | 64.4% | 97.8% | 83.0% | 47.1% | 21.4% | 4.1s |
 | Base Qwen3.5-4B | 45 | 57.8% | 73.3% | 43.7% | 17.6% | 28.6% | 7.3s |
 | Deterministic rules | 45 | 88.9% | n/a | n/a | 29.4% | 0.0% | 3.6ms |
 | 35B baseline (ornith-1.5-35b, agentic, golden set) | 31 | 90.3% | n/a | 88.5% | 16.7% | 0.0% | 28.7s |
@@ -73,7 +73,7 @@ Generator safeguards:
 - Completion-only loss via unsloth `train_on_responses_only`, with the assistant JSON as the response
 - Seed 20261125
 - One RTX 5070 Ti 16GB
-- Final train loss 0.1065 (`train_loss` in the Trainer's final summary line; backing file `eval/results/train-meta.json`, which also records the training data sha256)
+- Final train loss 0.1207 (`train_loss` in the Trainer's final summary line; backing file `eval/results/train-meta.json`, which also records the training data sha256)
 
 ## Evaluation
 
@@ -110,16 +110,20 @@ Results are on the same harness, single pass, 512-token cap:
 | System | In-distribution (45 cases) accuracy / FPR / missed | OOD (42 cases) accuracy / FPR / missed |
 |---|---|---|
 | Deterministic rules | 88.9% / 29.4% / 0.0% | 88.1% / 23.8% / 0.0% |
-| LoRA (Qwen3.5-4B + adapter) | 77.8% / 29.4% / 17.9% | 47.6% / 90.5% / 14.3% |
+| LoRA (Qwen3.5-4B + adapter) | 64.4% / 47.1% / 21.4% | 81.0% / 33.3% / 4.8% |
 | Base Qwen3.5-4B | 57.8% / 17.6% / 28.6% | 47.6% / 66.7% / 4.8% |
 
-On the OOD set the LoRA scores 100% on BLOCK_IP, 70% on ISOLATE_HOST, and 9.5% on IGNORE. It acted on 19 of 21 benign cases. The 5 rules false positives are benign internal workstations that were isolated for inbound scans that triggered IDS signatures. The base model returned invalid JSON on 7 of 21 benign IGNORE cases.
+On the OOD set the LoRA scores 90.9% on BLOCK_IP, 100.0% on ISOLATE_HOST, and 66.7% on IGNORE. It acted on 7 of 21 benign cases. All 7 were internal-benign cases misrouted to ISOLATE_HOST. Zero external benign cases were acted on. The 5 rules false positives are unchanged: benign internal workstations isolated for inbound scans that triggered IDS signatures. The base model returned invalid JSON on 7 of 21 benign IGNORE cases. The LoRA missed 1 of 11 OOD attacks, a BLOCK_IP case answered IGNORE. JSON validity and evidence recall on OOD are both 100%.
 
-In-distribution, the LoRA was already below the rules baseline. On real traffic the gap becomes a collapse. The failure mechanism is specific. On 14 of 14 wrong external benign cases, the LoRA emitted BLOCK_IP with rationales that cite fabricated synthetic template names, for example `synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD14-2377`. The adapter matched real 2018 CDN and HTTPS background traffic to shortcuts memorized from the generator instead of reading the alerts. The rules baseline generalizes (88.1% OOD against 88.9% in-distribution).
+In-distribution, LoRA accuracy dropped from 77.8% to 64.4%. The adapter no longer rides generator shortcuts, so it trades in-template accuracy for real-traffic robustness.
 
-Metric convention: invalid JSON is treated as no provable action. It is excluded from the FPR numerator and counted as a missed detection on attack cases, as in `eval_lora.py`. Under the alternative strict convention, where invalid JSON counts as acting on benign cases, the base FPR is 100%, the LoRA missed-detection rate is 9.5%, and the base missed-detection rate is 0.0%. The LoRA FPR and both accuracies are unchanged.
+The earlier collapse had a specific cause. Evidence-occupancy features (alert presence, firewall rows, empty endpoints, flow absence) predicted the BLOCK_IP label in the generated training data. The generator fix decorrelated these features from the label. It mixes benign IDS alerts, routine ASA Built/Teardown rows and zeek flows into IGNORE cases, and adds flows to BLOCK_IP cases. After retraining, the adapter no longer fires BLOCK_IP on external benign traffic with fabricated synthetic template names: zero IGNORE-to-BLOCK_IP flips on OOD. The previous failure mechanism is gone.
 
-The OOD run refutes the adapter's edge over the deterministic baseline on real data.
+The retrained adapter still sits below the rules baseline on OOD (81.0% vs 88.1%). The rules baseline also generalizes (88.1% OOD against 88.9% in-distribution).
+
+Metric convention: invalid JSON is treated as no provable action. It is excluded from the FPR numerator and counted as a missed detection on attack cases, as in `eval_lora.py`. The retrained LoRA returned valid JSON on all 42 OOD cases, so the strict convention changes nothing for the LoRA: its missed-detection rate is 4.8% under both conventions. Under the alternative strict convention, where invalid JSON counts as acting on benign cases, the base FPR is 100%. The base missed-detection rate is 0.0%. Both accuracies are unchanged.
+
+The OOD run shows the adapter no longer collapses on real traffic, but the rules baseline still leads on both distributions.
 
 ## Limitations
 
@@ -127,7 +131,7 @@ The OOD run refutes the adapter's edge over the deterministic baseline on real d
 - The deterministic rules baseline was tuned against the same golden cases it is scored on, so its 88.9% is an upper bound, not a fair head-to-head.
 - The synthetic labels agreed with the rules 180/180, so the adapter partially distills the rules boundary, and the interesting comparison is what it does beyond keyword rules.
 - Verbatim-quote recall measures citation discipline, not whether the quote supports the decision.
-- Synthetic data matches the eval corpus schema, so the in-distribution benchmark tests in-template consistency, not out-of-distribution resilience. The real-data OOD set (CSE-CIC-IDS2018, see Out-of-distribution evaluation) showed the adapter collapsing: 90.5% FPR against 23.8% for the rules baseline, and 47.6% accuracy against 88.1%.
+- Synthetic data matches the eval corpus schema, so the in-distribution benchmark tests in-template consistency, not out-of-distribution resilience. The first published adapter, trained before the generator fix, collapsed on the real-data OOD set (CSE-CIC-IDS2018, see Out-of-distribution evaluation) at 90.5% FPR against 23.8% for the rules baseline. The retrained adapter published here fixes that collapse to 33.3% FPR while remaining below the rules baseline (81.0% accuracy against 88.1%).
 
 ## Reproducing
 
