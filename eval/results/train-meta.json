@@ -1,6 +1,6 @@
 {
   "train_file": "data/train.jsonl",
-  "train_sha256": "904c950387fb5005a6bf08219efb534a9803266dccaf0dfdf114a61c9c918db5",
+  "train_sha256": "cd39dec7b23f6878c9b162288e97163c435d285d9b3f8e49f59f5573512d2979",
   "records": 194,
   "decisions": {
     "ISOLATE_HOST": 66,
@@ -13,7 +13,7 @@
   "epochs": 3.0,
   "lr": 0.0002,
   "seed": 20261125,
-  "final_train_loss": 0.1065,
-  "final_train_loss_source": "train-lora.log line 48: {'train_runtime': '536.5', 'train_samples_per_second': '1.074', 'train_steps_per_second': '0.134', 'train_loss': '0.1065', 'epoch': '3'}",
+  "final_train_loss": 0.1207,
+  "final_train_loss_source": "train-lora.log line 48: {'train_runtime': '507', 'train_samples_per_second': '1.136', 'train_steps_per_second': '0.142', 'train_loss': '0.1207', 'epoch': '3'}",
   "final_train_loss_note": "train_loss is the Trainer's mean loss over the whole run, reported on the final summary line (epoch 3)"
 }

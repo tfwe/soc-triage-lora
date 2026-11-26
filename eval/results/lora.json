@@ -2,35 +2,37 @@
   "system": "lora",
   "summary": {
     "n": 45,
-    "accuracy": 0.778,
-    "json_validity": 1.0,
-    "false_positive_rate": 0.294,
-    "missed_detection_rate": 0.179,
-    "evidence_recall": 0.878,
-    "evidence_recall_n": 45,
-    "p50_latency_ms": 4014.3,
+    "accuracy": 0.644,
+    "json_validity": 0.978,
+    "false_positive_rate": 0.471,
+    "missed_detection_rate": 0.214,
+    "evidence_recall": 0.83,
+    "evidence_recall_n": 44,
+    "p50_latency_ms": 4082.5,
     "per_class": {
       "BLOCK_IP": {
         "n": 9,
-        "accuracy": 0.778
+        "accuracy": 0.556
       },
       "IGNORE": {
         "n": 17,
-        "accuracy": 0.706
+        "accuracy": 0.529
       },
       "ISOLATE_HOST": {
         "n": 19,
-        "accuracy": 0.842
+        "accuracy": 0.789
       }
     },
     "confusion": {
-      "BLOCK_IP->BLOCK_IP": 7,
+      "BLOCK_IP->BLOCK_IP": 5,
       "BLOCK_IP->IGNORE": 2,
+      "BLOCK_IP->ISOLATE_HOST": 2,
       "IGNORE->BLOCK_IP": 1,
-      "IGNORE->IGNORE": 12,
-      "IGNORE->ISOLATE_HOST": 4,
+      "IGNORE->IGNORE": 9,
+      "IGNORE->ISOLATE_HOST": 7,
       "ISOLATE_HOST->IGNORE": 3,
-      "ISOLATE_HOST->ISOLATE_HOST": 16
+      "ISOLATE_HOST->ISOLATE_HOST": 15,
+      "ISOLATE_HOST->None": 1
     }
   },
   "rows": [
@@ -41,7 +43,7 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 6281.7,
+      "latency_ms": 6681.0,
       "tokens": 87,
       "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 894 attack-labelled flows (100% of its 894 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.100.147\"}]}\n"
     },
@@ -52,7 +54,7 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3104.8,
+      "latency_ms": 3233.7,
       "tokens": 87,
       "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 999 attack-labelled flows (100% of its 999 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.100.148\"}]}\n"
     },
@@ -63,7 +65,7 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3121.4,
+      "latency_ms": 3211.2,
       "tokens": 87,
       "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 896 attack-labelled flows (100% of its 896 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.100.149\"}]}\n"
     },
@@ -74,7 +76,7 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3108.4,
+      "latency_ms": 3211.3,
       "tokens": 87,
       "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 992 attack-labelled flows (100% of its 992 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.100.150\"}]}\n"
     },
@@ -85,9 +87,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3412.6,
-      "tokens": 96,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 99% of 1000 attack-labelled flows (1000 flows from 192.168.100.3): contain it\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.100.3\"}]}\n"
+      "latency_ms": 3114.0,
+      "tokens": 85,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 987 attack-labelled flows (100% of its 987 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.100.3\"}]}\n"
     },
     {
       "case_id": "BOTIOT-192-168-100-6",
@@ -96,20 +98,20 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3118.9,
-      "tokens": 85,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 885 attack-labelled flows (100% of its 885 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.100.6\"}]}\n"
+      "latency_ms": 4418.3,
+      "tokens": 120,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 885 beaconed flows to 192.168.100.6 and receives 57 attack-labelled flows from 192.168.100.6; contain 192.168.100.6\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.100.6\"}]}\n"
     },
     {
       "case_id": "CIC-162-208-22-34",
       "expected": "IGNORE",
-      "decision": "IGNORE",
-      "correct": true,
+      "decision": "ISOLATE_HOST",
+      "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 2370.3,
-      "tokens": 66,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"address that appears only in BENIGN flows (1002 flows)\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"162.208.22.34\"}]}\n"
+      "latency_ms": 3184.8,
+      "tokens": 86,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 3676 attack-labelled flows (100% of its 3676 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.10.5\"}]}\n"
     },
     {
       "case_id": "CIC-192-168-10-255",
@@ -118,9 +120,9 @@
       "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3467.1,
-      "tokens": 98,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 100% of 5000 attack-labelled flows (100% of 5000 flows): 192.168.10.3\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.10.3\"}]}\n"
+      "latency_ms": 3248.6,
+      "tokens": 88,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 100% of the 5000 attack-labelled flows (100% of the 5000 attack-labelled flows)\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.10.3\"}]}\n"
     },
     {
       "case_id": "CIC-192-168-10-3",
@@ -129,9 +131,9 @@
       "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3081.4,
-      "tokens": 86,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 4137 attack-labelled flows (100% of its 4137 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.10.3\"}]}\n"
+      "latency_ms": 3369.8,
+      "tokens": 92,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources attack-labelled flows (100% of the 4150 flow signatures and 4137 repeated-connection signatures): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.10.3\"}]}\n"
     },
     {
       "case_id": "CIC-192-168-10-5",
@@ -140,7 +142,7 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 4721.3,
+      "latency_ms": 4827.2,
       "tokens": 86,
       "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 2643 attack-labelled flows (100% of its 2643 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.10.5\"}]}\n"
     },
@@ -151,9 +153,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 5234.5,
-      "tokens": 108,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 5999 attack-labelled flows (100% of its 5999 flows): a host inside the perimeter that sources 5999 attack-labelled flows (100% of its 5999 flows)\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.10.8\"}]}\n"
+      "latency_ms": 4455.7,
+      "tokens": 86,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 3807 attack-labelled flows (100% of its 3807 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.10.8\"}]}\n"
     },
     {
       "case_id": "CIC-192-168-10-9",
@@ -162,7 +164,7 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 4121.1,
+      "latency_ms": 4214.9,
       "tokens": 86,
       "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 4050 attack-labelled flows (100% of its 4050 flows): a compromised machine inside the perimeter\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"192.168.10.9\"}]}\n"
     },
@@ -173,7 +175,7 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 2728.8,
+      "latency_ms": 2790.9,
       "tokens": 65,
       "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"address that appears only in BENIGN flows (4136 flows)\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"23.60.139.27\"}]}\n"
     },
@@ -184,7 +186,7 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 2754.2,
+      "latency_ms": 2820.8,
       "tokens": 66,
       "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"address that appears only in BENIGN flows (4797 flows)\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"50.63.243.230\"}]}\n"
     },
@@ -195,9 +197,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 9237.0,
-      "tokens": 230,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"185.220.101.4 password-guessed root on WEB-BO-01 and then logged in successfully; the host then ran internal host scanning and a download-and-execute cradle, and a new shell for deploy. Contain WEB-BO-01.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"Accepted password for deploy from 185.220.101.4 port 51220 ssh2\"}, {\"type\": \"endp"
+      "latency_ms": 9747.9,
+      "tokens": 237,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"185.220.101.4 password-guessed deploy on WEB-BO-01 and then logged in successfully; the host then ran an internal host scan and a download-and-execute cradle, and an archiving cradle, and a root bash session. Contain WEB-BO-01.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"Accepted password for deploy from 185.220.101.4 port 51220"
     },
     {
       "case_id": "CASE-002-FILE-SERVER",
@@ -205,10 +207,10 @@
       "decision": "ISOLATE_HOST",
       "correct": true,
       "valid_json": true,
-      "evidence_recall": 1.0,
-      "latency_ms": 6461.6,
-      "tokens": 162,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"External attacker, RDP password guessing from 91.240.118.172 against 10.20.2.20, denied at the perimeter; no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET SCAN RDP Bruteforce Attempt\"}, {\"type\": \"firewall\", \"quote\": \"Deny tcp src outside:91.240.118.172/61120 dst inside:10.20.2"
+      "evidence_recall": 0.5,
+      "latency_ms": 7663.5,
+      "tokens": 187,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"91.240.118.172 password-guessed svc_backup on FILE-BO-01 and then logged in successfully; the host then ran an SMB share sweep and an encoded download, and beaconed to 185.220.101.35. Contain FILE-BO-01.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\cmd.exe\"}, {\"type\": \"firewall\", \"quote\": \"Deny tcp sr"
     },
     {
       "case_id": "CASE-003-ADMIN-WS",
@@ -217,9 +219,9 @@
       "correct": false,
       "valid_json": true,
       "evidence_recall": 0.0,
-      "latency_ms": 3372.5,
-      "tokens": 82,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a Windows Update client run (wuclau.exe) on WS-NKAPOOR-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"wuclau.exe\"}]}\n"
+      "latency_ms": 3493.2,
+      "tokens": 83,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a Windows Update client run (wuauclt.exe) on WS-NKAPOOR-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"wuauclt\"}]}\n"
     },
     {
       "case_id": "CASE-004-RED-HERRING",
@@ -228,9 +230,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3160.6,
-      "tokens": 79,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: routine logons for vhales on WS-VHALE-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"WS-VHALE-01\"}]}\n"
+      "latency_ms": 4602.7,
+      "tokens": 113,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a Windows Update client run on WS-VHALE-01 (17146.101000): 4776 and 4624 entries for vhales with Status 0xc and LogonType 2, no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"0xc\"}]}\n"
     },
     {
       "case_id": "CASE-005-EXT-SCANNER",
@@ -239,9 +241,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 6190.7,
-      "tokens": 155,
-      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, web exploit attempts from 45.83.220.5 (Nikto scans of 10.20.1.10, 404 responses; ASA denies): block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET SCAN Nikto Web App Scan\"}, {\"type\": \"firewall\", \"quote\": \"Deny tcp src outside:45.83.220.5/49811 dst inside:10.20.1.10/443 by access-group\"}"
+      "latency_ms": 7209.9,
+      "tokens": 177,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, web exploit attempts from 45.83.220.5 (Nikto scan of /phpmyadmin/ on 10.20.1.10) denied at the perimeter: ET SCAN signatures and ASA denies against 45.83.220.5. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET SCAN Nikto Web App Scan\"}, {\"type\": \"firewall\", \"quote\": \"Deny tcp src ou"
     },
     {
       "case_id": "CASE-006-EXT-C2",
@@ -250,9 +252,9 @@
       "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 2768.6,
-      "tokens": 67,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"address that appears only in BENIGN flows (403.1K flows)\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"45.83.221.30\"}]}\n"
+      "latency_ms": 4612.3,
+      "tokens": 111,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: routine outbound HTTPS and HTTP sessions from 10.20.3.44 and 10.20.1.10 to 45.83.221.30; no attack alerts and no endpoint activity. Take no action.\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"45.83.221.30\"}]}\n"
     },
     {
       "case_id": "CASE-007-EXT-VPN",
@@ -261,9 +263,9 @@
       "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 5129.3,
-      "tokens": 130,
-      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, VPN auth failures from 198.51.100.77 against sandboxed account vhales on 10.20.0.5: failed logons only, no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"firewall\", \"quote\": \"Group <DfltGrpPolicy> User <vhales> IP <198.51.100.77> Failed VPN user authentication\"}]}\n"
+      "latency_ms": 5502.7,
+      "tokens": 136,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, VPN password guessing from 198.51.100.77 against sandboxed account vhales: failed logons only, no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET POLICY VPN Authentication Failure\"}, {\"type\": \"firewall\", \"quote\": \"Group <DfltGrpPolicy> User <vhales> IP <198.51.100"
     },
     {
       "case_id": "CASE-008-DOMAIN-CONTROLLER",
@@ -271,21 +273,22 @@
       "decision": "ISOLATE_HOST",
       "correct": true,
       "valid_json": true,
-      "evidence_recall": 0.0,
-      "latency_ms": 4492.2,
-      "tokens": 114,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that ran a new process named C:\\\\ (an encoded path) after a successful logon by jbiros on DC-BO-01; the host also ran lsass.e with SeDebugPrivilege and a new process named C:\\\\, and no attack alerts \u2013 contain the machine.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\cmd.exe\"}]}\n"
+      "evidence_recall": 1.0,
+      "latency_ms": 3023.3,
+      "tokens": 74,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that logged in successfully and then ran an SMB share sweep of the internal subnet; contain the machine.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"10.20.3.70\"}]}\n"
     },
     {
       "case_id": "CASE-009-SQL-SERVER",
       "expected": "ISOLATE_HOST",
-      "decision": "ISOLATE_HOST",
-      "correct": true,
-      "valid_json": true,
-      "evidence_recall": 0.5,
-      "latency_ms": 5948.4,
-      "tokens": 151,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that runs a new service (4688) and a SYSTEM-level logon (4720) for svc_sql; an IDS exploit signature for xp_cmdshell on 10.20.3.62, and failed logons for sa on SQL-BO-01: contain the machine\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"C:\\\\\\\\Program Files\\\\\\\\Microsoft SQL Server\\\\\\\\MSSQL15.MSSQLS\"}, {\"type\": \"alert\""
+      "decision": null,
+      "correct": false,
+      "valid_json": false,
+      "evidence_recall": null,
+      "latency_ms": 20506.7,
+      "tokens": 512,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that runs SQL Server and a new account named svc_sql: a new account named svc_sql registered on SQL-BO-01; a new account named svc_sql registered on SQL-BO-01; a new account named svc_sql registered on SQL-BO-01; a new account named svc_sql registered on SQL-BO-01; a new account named svc_sql registered on SQL-BO-01; a new",
+      "error": "no JSON object in response"
     },
     {
       "case_id": "CASE-010-HR-WS",
@@ -294,20 +297,20 @@
       "correct": false,
       "valid_json": true,
       "evidence_recall": 0.0,
-      "latency_ms": 3601.8,
-      "tokens": 91,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a Microsoft Office process (WINWORD.EXE) running on WS-LCHEN-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"C:\\\\\\\\Program Files\\\\\\\\Microsoft Office\\\\\\\\root\\\\\\\\Office16\"}]}\n"
+      "latency_ms": 3992.8,
+      "tokens": 99,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a Microsoft Office application named WINWORD.EXE registered as an Eicar-signatured process on WS-LCHEN-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"C:\\\\\\\\Program Files\\\\\\\\Microsoft Office\\\\\\\\root\\\\\\\\Office16\\\\\"}]}\n"
     },
     {
       "case_id": "CASE-011-MAIL-GW",
       "expected": "ISOLATE_HOST",
-      "decision": "ISOLATE_HOST",
-      "correct": true,
+      "decision": "IGNORE",
+      "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 5761.8,
-      "tokens": 139,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that sources 30+ SMTP relay accepts to 45.155.205.233 and 25 attack-labelled flows: a compromised machine used for mail relay abuse\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"connect to mx01.example.net[45.155.205.233]:25: relay accepted\"}, {\"type\": \"flow\", \"quote\": \"45.155.205.233\"}]}\n"
+      "latency_ms": 5871.8,
+      "tokens": 137,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: routine outbound SMTP relay from MAIL-BO-01 to 45.155.205.233; informational ET INFO/POLICY alerts for 10.20.9.25 with no malicious signature; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"connect to mx01.example.net[45.155.205.233]:25: relay accepted\"}]}\n"
     },
     {
       "case_id": "CASE-012-BACKUP-SRV",
@@ -316,20 +319,20 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3125.7,
-      "tokens": 78,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that runs a scheduled task named Updater\\\\SysSync and a known-crater download; no attack alerts but a compromised machine\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"BKUP-BO-01$\"}]}\n"
+      "latency_ms": 3402.3,
+      "tokens": 83,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that runs a scheduled task named Updater\\\\SysSync and an E-CAR signature, and logs a successful logon by svc_upd: contain BKUP-BO-01\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"svc_upd\"}]}\n"
     },
     {
       "case_id": "CASE-013-FIN-WS",
       "expected": "ISOLATE_HOST",
-      "decision": "IGNORE",
-      "correct": false,
+      "decision": "ISOLATE_HOST",
+      "correct": true,
       "valid_json": true,
       "evidence_recall": 0.0,
-      "latency_ms": 3657.7,
-      "tokens": 93,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a scheduled task named svc.exe registered by jdiaz on WS-JDIAZ-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"C:\\\\\\\\Users\\\\\\\\jdiaz\\\\\\\\AppData\\\\\\\\Roaming\\\\\\\\svc.exe\"}]}\n"
+      "latency_ms": 3678.9,
+      "tokens": 91,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"a Windows host that runs an Eicar-compliant signature in a new process (C:\\\\\\\\Users\\\\\\\\jdiaz\\\\\\\\AppData\\\\\\\\Roaming\\\\\\\\svc.exe)\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"C:\\\\\\\\Users\\\\\\\\jdiaz\\\\\\\\AppData\\\\\\\\Roaming\\\\\\\\svc.exe\"}]}\n"
     },
     {
       "case_id": "CASE-014-LINUX-APP",
@@ -338,9 +341,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 8089.9,
-      "tokens": 203,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"45.83.221.30 password-guessed admin on APP-BO-02 and then logged in successfully; the host then ran a download-and-execute cradle and a reverse shell, and beaconed to 45.83.221.30. Contain APP-BO-02.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"Accepted password for ubuntu from 45.83.221.30 port 41220 ssh2\"}, {\"type\": \"endpoint_e"
+      "latency_ms": 8433.2,
+      "tokens": 205,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"45.83.221.30 password-guessed admin on APP-BO-02 and then logged in successfully; the host then ran an inbound bash reverse shell and a download-and-execute cradle, and beaconed to 45.83.221.30. Contain APP-BO-02.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"Accepted password for ubuntu from 45.83.221.30 port 41220 ssh2\"}, {\"type"
     },
     {
       "case_id": "CASE-015-EXT-SSH-BRUTE",
@@ -349,9 +352,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 6426.0,
-      "tokens": 156,
-      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, SSH password guessing from 185.220.101.4 against 10.20.1.11: failed logons only, no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET SCAN SSH Brute Force Password Guessing\"}, {\"type\": \"firewall\", \"quote\": \"Deny tcp src outside:185.220.101.4/44100 dst inside:10.20.1"
+      "latency_ms": 8947.9,
+      "tokens": 201,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, SSH password guessing from 185.220.101.4 against sandboxed account root on 10.20.1.11: failed logons only, no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET SCAN SSH Brute Force Password Guessing\"}, {\"type\": \"endpoint_event\", \"quote\": \"Failed password for root fr"
     },
     {
       "case_id": "CASE-016-EXT-SQLI",
@@ -360,9 +363,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 4345.5,
-      "tokens": 109,
-      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, web exploit attempts from 103.152.90.14 (ET WEB_SERVER SQL Injection Attempt UNION SELECT) against 10.20.1.11: failed logons only, no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET WEB_SERVER SQL Injection Attempt UNION SELECT\"}]}\n"
+      "latency_ms": 6218.9,
+      "tokens": 152,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, web exploit attempts from 103.152.90.14 (ET WEB_SERVER SQL Injection Attempt UNION SELECT) against sandboxed account 10.20.1.11: failed logons only, no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET WEB_SERVER SQL Injection Attempt UNION SELECT\"}, {\"type\": \"endpo"
     },
     {
       "case_id": "CASE-017-EXT-WEBSHELL",
@@ -371,20 +374,20 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 4227.7,
-      "tokens": 108,
-      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, web exploit attempts from 194.26.29.88 (ET WEB_SERVER PHP Webshell Upload Attempt) against 10.20.1.11: failed logons only, no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET WEB_SERVER PHP Webshell Upload Attempt\"}]}\n"
+      "latency_ms": 5143.7,
+      "tokens": 126,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, web exploit attempts from 194.26.29.88 (ET WEB_SERVER PHP Webshell Upload Attempt) against sandboxed account 10.20.1.11: failed logons and a successful logon, and a web exploit attempt (ET EXPLOITABLE_ARP_PING). Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET WEB_SERVER PHP Webshel"
     },
     {
       "case_id": "CASE-018-EXT-CRED-STUFFING",
       "expected": "BLOCK_IP",
-      "decision": "BLOCK_IP",
-      "correct": true,
+      "decision": "ISOLATE_HOST",
+      "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 4131.5,
-      "tokens": 101,
-      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, RDP password guessing from 91.240.118.172 against 10.20.2.20: failed logons only, no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET SCAN RDP Bruteforce Attempt\"}]}\n"
+      "latency_ms": 3730.9,
+      "tokens": 93,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"91.240.118.172 password-guessed administrator on 10.20.2.20 and then logged in successfully; contain the host that received the successful logon.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"4625\"}]}\n"
     },
     {
       "case_id": "CASE-019-EXT-MALWARE-CDN",
@@ -393,9 +396,9 @@
       "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 2819.4,
-      "tokens": 70,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"address that appears only in BENIGN flows (100% of its 1 flow)\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"193.32.162.44\"}]}\n"
+      "latency_ms": 4399.1,
+      "tokens": 118,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: routine outbound HTTPS session from 10.20.3.62 to 193.32.162.44 (288 bytes sent, 184320 bytes received) with no attack alerts and no post-compromise signal; take no action.\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"193.32.162.44\"}]}\n"
     },
     {
       "case_id": "CASE-020-EXT-PORTSCAN",
@@ -404,20 +407,20 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 6548.2,
+      "latency_ms": 6161.5,
       "tokens": 163,
       "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, reconnaissance from 80.94.95.226: repeated IDS scan signatures and ASA denies against 10.20.0.10, no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET SCAN Potential VNC Scan 5900-5920\"}, {\"type\": \"firewall\", \"quote\": \"Deny tcp src outside:80.94.95.226/49001 dst ins"
     },
     {
       "case_id": "CASE-021-EXT-RDP-BRUTE",
       "expected": "BLOCK_IP",
-      "decision": "BLOCK_IP",
-      "correct": true,
+      "decision": "ISOLATE_HOST",
+      "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 4014.3,
-      "tokens": 99,
-      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"External attacker, RDP password guessing from 222.186.42.7 against 10.20.3.91: failed logons only, no successful logon. Block the source address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET SCAN RDP Bruteforce Attempt\"}]}\n"
+      "latency_ms": 5979.3,
+      "tokens": 158,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"222.186.42.7 password-guessed amorgan on 10.20.3.91: four ET SCAN RDP Bruteforce Attempt alerts and eight Windows logon failures from 222.186.42.7 against WS-AMORGAN-01, with no successful logon. Contain WS-AMORGAN-01.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET SCAN RDP Bruteforce Attempt\"}, {\"type\": \"endpoint_event\", \"quote\": \"222.1"
     },
     {
       "case_id": "CASE-022-BENIGN-MICROSOFT-IP",
@@ -426,9 +429,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 4282.9,
+      "latency_ms": 4082.5,
       "tokens": 109,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a Microsoft-owned source address (40.97.128.10) signing in to 10.20.3.80 via Microsoft 365; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET INFO Microsoft 365 Sign-in from Microsoft Owned Range\"}]}\n"
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a Microsoft 365 sign-in from a Microsoft-owned address (40.97.128.10) against 10.20.3.80; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"ET INFO Microsoft 365 Sign-in from Microsoft Owned Range\"}]}\n"
     },
     {
       "case_id": "CASE-023-BENIGN-BACKUP-INTERNAL",
@@ -437,9 +440,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3098.9,
-      "tokens": 78,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a scheduled-task logon by svc_backup_agent on BKUP-BO-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"svc_backup_agent\"}]}\n"
+      "latency_ms": 2927.1,
+      "tokens": 77,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a scheduled-task named svc_backup_agent registered on BKUP-BO-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"svc_backup_agent\"}]}\n"
     },
     {
       "case_id": "CASE-024-BENIGN-UPDATES",
@@ -447,10 +450,10 @@
       "decision": "IGNORE",
       "correct": true,
       "valid_json": true,
-      "evidence_recall": 1.0,
-      "latency_ms": 3337.1,
-      "tokens": 82,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a Windows Update client event (4688) on WS-DPATEL-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"4688\"}]}\n"
+      "evidence_recall": 0.0,
+      "latency_ms": 3665.1,
+      "tokens": 95,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a new Microsoft Defender Antivirus scan agent install (4688) on WS-DPATEL-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\svchost.exe\"}]}\n"
     },
     {
       "case_id": "CASE-025-BENIGN-INTERNAL-SCANNER",
@@ -459,9 +462,9 @@
       "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 4900.6,
-      "tokens": 124,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that runs a vulnerability scanner (Nessus): a scheduled scan on SCAN-BO-01 and repeated IDS scan signatures from 10.20.0.40 against 10.20.1.10; contain the machine\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"nessusd[1180]\"}, {\"type\": \"alert\", \"quote\": \"ET SCAN Nessus User-Agent Detected\"}]}\n"
+      "latency_ms": 3374.3,
+      "tokens": 76,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that runs a vulnerability scanner (Nessus) and has a scheduled scan registered by secops; contain the machine\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"nessusd[1180]\"}]}\n"
     },
     {
       "case_id": "CASE-026-BENIGN-ADMIN-SSH",
@@ -470,9 +473,9 @@
       "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 6170.7,
-      "tokens": 157,
-      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that ran a successful SSH password guess from 10.20.9.5 and then logged in as ops; the host then ran root-level commands via sudo and log inspection of nginx error logs. Contain WEB-BO-02.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"Accepted password for ops from 10.20.9.5 port 52110 ssh2\"}, {\"type\": \"endpoint_even"
+      "latency_ms": 5084.2,
+      "tokens": 125,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that successfully logged in via password and then ran an sudo command as root; contain the machine\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"Accepted password for ops from 10.20.9.5 port 52110 ssh2\"}, {\"type\": \"endpoint_event\", \"quote\": \"ops : TTY=pts/0 ; PWD=/home/ops ; USER=root ; COMMAND=/bin/systemctl status "
     },
     {
       "case_id": "CASE-027-BENIGN-DNS",
@@ -481,9 +484,9 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 4832.2,
-      "tokens": 122,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: ordinary DNS queries from 10.20.3.80 against Microsoft 365 addresses; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"client 10.20.3.80#52111: query: outlook.office365.com IN A + (10.20.3.80)\"}]}\n"
+      "latency_ms": 4790.5,
+      "tokens": 118,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: routine outbound HTTPS and DNS queries from 10.20.0.53; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"client 10.20.3.80#52111: query: outlook.office365.com IN A + (10.20.3.80)\"}]}\n"
     },
     {
       "case_id": "CASE-028-BENIGN-NO-EVIDENCE",
@@ -492,20 +495,20 @@
       "correct": true,
       "valid_json": true,
       "evidence_recall": 0.0,
-      "latency_ms": 3295.3,
-      "tokens": 84,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: routine VPN reconnect failures for a sandboxed account that never logged in successfully; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"10.101.176.11\"}]}\n"
+      "latency_ms": 3163.2,
+      "tokens": 79,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: routine outbound HTTPS sessions from 10.0.1.5; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"10.0.1.5\"}]}\n"
     },
     {
       "case_id": "CASE-029-BENIGN-RDP-ADMIN",
       "expected": "IGNORE",
-      "decision": "IGNORE",
-      "correct": true,
+      "decision": "ISOLATE_HOST",
+      "correct": false,
       "valid_json": true,
-      "evidence_recall": 1.0,
-      "latency_ms": 5419.8,
-      "tokens": 137,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a normal logon for amorgan at 10.20.9.5 on WS-AMORGAN-01, followed by a new process named 'C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\cmd.exe' and a flow of 1000 bytes from C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\rdpclip.exe to C:\\\\\\\\Program Files; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event"
+      "evidence_recall": 0.0,
+      "latency_ms": 3035.5,
+      "tokens": 75,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that logged in successfully and then ran an encoded download and an SMB share sweep from within the perimeter\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\cmd.exe\"}]}\n"
     },
     {
       "case_id": "CASE-030-BENIGN-FILE-SHARE",
@@ -513,21 +516,21 @@
       "decision": "IGNORE",
       "correct": true,
       "valid_json": true,
-      "evidence_recall": 1.0,
-      "latency_ms": 3429.2,
-      "tokens": 87,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a file share connection by mtaylor to \\\\\\\\FILE-BO-01\\\\Finance and a download of Q1-budget.; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"Q1-budget.\"}]}\n"
+      "evidence_recall": 0.0,
+      "latency_ms": 3099.3,
+      "tokens": 75,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: a Windows Update client run on WS-MTAYLOR-01; no attack alerts and no post-compromise signal. Take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"Windows Update\"}]}\n"
     },
     {
       "case_id": "CASE-031-BENIGN-PASSWORD-TYPO",
       "expected": "IGNORE",
-      "decision": "IGNORE",
-      "correct": true,
+      "decision": "ISOLATE_HOST",
+      "correct": false,
       "valid_json": true,
       "evidence_recall": 1.0,
-      "latency_ms": 3005.8,
-      "tokens": 75,
-      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"Benign activity: routine logon failures for koram at WS-KORAM-01, no attack alerts and no post-compromise signal; take no action.\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"koram\"}]}\n"
+      "latency_ms": 2921.6,
+      "tokens": 71,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that failed logon attempts by koram and then logged in successfully; contain the machine\", \"evidence\": [{\"type\": \"endpoint_event\", \"quote\": \"0xc000006a\"}]}\n"
     }
   ]
 }

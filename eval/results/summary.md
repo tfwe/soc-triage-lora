@@ -1,6 +1,6 @@
 | system | n | accuracy | JSON validity | evidence recall | false-positive rate | missed detections | p50 latency |
 |---|---|---|---|---|---|---|---|
-| LoRA (Qwen3.5-4B + adapter) | 45 | 77.8% | 100.0% | 87.8% | 29.4% | 17.9% | 4.0 s |
+| LoRA (Qwen3.5-4B + adapter) | 45 | 64.4% | 97.8% | 83.0% | 47.1% | 21.4% | 4.1 s |
 | Base Qwen3.5-4B | 45 | 57.8% | 73.3% | 43.7% | 17.6% | 28.6% | 7.3 s |
 | Deterministic rules | 45 | 88.9% | n/a | n/a | 29.4% | 0.0% | 3.6 ms |
 | 35B baseline (ornith-1.5-35b, agentic, golden) | 31 | 90.3% | n/a | 88.5% | 16.7% | 0.0% | 28.7 s |
