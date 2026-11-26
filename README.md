@@ -87,6 +87,8 @@ Metric definitions:
 
 Strict-parsing policy: evaluation is a single pass with no retries and no schema repair, and generation is capped at 512 new tokens.
 
+Invalid JSON is treated as no provable action: it is excluded from the false-positive-rate numerator and counted as a missed detection on attack cases. The alternative strict-convention figures are reported under Out-of-distribution evaluation.
+
 Failure modes for the LoRA system, from `eval/results/failure-analysis.md`:
 
 - IGNORE→ISOLATE_HOST, 4 cases: benign internal scanner and admin-SSH activity that trips IDS signatures (CASE-025, CASE-026, CIC-192-168-10-255, CIC-192-168-10-3)
@@ -96,13 +98,35 @@ Failure modes for the LoRA system, from `eval/results/failure-analysis.md`:
 
 The 35B baseline is agentic, with a maximum of 12 tool turns. Its records under `eval/results/baseline-35b.json` are derived from the harness's own recordings. It is not a like-for-like comparison with the single-turn systems.
 
+## Out-of-distribution evaluation (CSE-CIC-IDS2018)
+
+The OOD set is 42 held-out cases drawn from CSE-CIC-IDS2018, produced by the Canadian Institute for Cybersecurity at UNB with the Communications Security Establishment and distributed through AWS Open Data. Redistribution is permitted with citation to the CIC dataset page and the AWS registry entry. Nothing from this set was used in training. The cases are 11 BLOCK_IP, 10 ISOLATE_HOST, and 21 IGNORE (7 internal and 14 external benign).
+
+`build_ood_cases.py` builds the set from three raw days of per-flow CSVs: LOIC DDoS, brute force and web attacks, and Botnet Ares with a 18.219.211.138:8080 C2. Three independent from-scratch builds were byte-identical (eval sha256 `cdbb864e...`, manifest sha256 `7db60764...`). The generator went through four independent audit rounds. Rounds 1 to 3 failed, round 4 passed, and no P0 or P1 issues remain open. The adversarial CI section 5 gates the committed artifacts: split disjointness, class coverage, no internal/external oracle, constant flows_total, and corroboration against the rules result. The set is committed as `data/ood-eval.jsonl` at HEAD 5360fec.
+
+Results are on the same harness, single pass, 512-token cap:
+
+| System | In-distribution (45 cases) accuracy / FPR / missed | OOD (42 cases) accuracy / FPR / missed |
+|---|---|---|
+| Deterministic rules | 88.9% / 29.4% / 0.0% | 88.1% / 23.8% / 0.0% |
+| LoRA (Qwen3.5-4B + adapter) | 77.8% / 29.4% / 17.9% | 47.6% / 90.5% / 14.3% |
+| Base Qwen3.5-4B | 57.8% / 17.6% / 28.6% | 47.6% / 66.7% / 4.8% |
+
+On the OOD set the LoRA scores 100% on BLOCK_IP, 70% on ISOLATE_HOST, and 9.5% on IGNORE. It acted on 19 of 21 benign cases. The 5 rules false positives are benign internal workstations that were isolated for inbound scans that triggered IDS signatures. The base model returned invalid JSON on 7 of 21 benign IGNORE cases.
+
+In-distribution, the LoRA was already below the rules baseline. On real traffic the gap becomes a collapse. The failure mechanism is specific. On 14 of 14 wrong external benign cases, the LoRA emitted BLOCK_IP with rationales that cite fabricated synthetic template names, for example `synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD14-2377`. The adapter matched real 2018 CDN and HTTPS background traffic to shortcuts memorized from the generator instead of reading the alerts. The rules baseline generalizes (88.1% OOD against 88.9% in-distribution).
+
+Metric convention: invalid JSON is treated as no provable action. It is excluded from the FPR numerator and counted as a missed detection on attack cases, as in `eval_lora.py`. Under the alternative strict convention, where invalid JSON counts as acting on benign cases, the base FPR is 100%, the LoRA missed-detection rate is 9.5%, and the base missed-detection rate is 0.0%. The LoRA FPR and both accuracies are unchanged.
+
+The OOD run refutes the adapter's edge over the deterministic baseline on real data.
+
 ## Limitations
 
 - The eval set is small: 45 cases with per-class n of 9–19, so one flipped case moves per-class accuracy by several points.
 - The deterministic rules baseline was tuned against the same golden cases it is scored on, so its 88.9% is an upper bound, not a fair head-to-head.
 - The synthetic labels agreed with the rules 180/180, so the adapter partially distills the rules boundary, and the interesting comparison is what it does beyond keyword rules.
 - Verbatim-quote recall measures citation discipline, not whether the quote supports the decision.
-- Synthetic data matches the eval corpus schema, so the benchmark tests in-template consistency, not out-of-distribution resilience.
+- Synthetic data matches the eval corpus schema, so the in-distribution benchmark tests in-template consistency, not out-of-distribution resilience. The real-data OOD set (CSE-CIC-IDS2018, see Out-of-distribution evaluation) showed the adapter collapsing: 90.5% FPR against 23.8% for the rules baseline, and 47.6% accuracy against 88.1%.
 
 ## Reproducing
 
@@ -116,6 +140,13 @@ python train_lora.py --out outputs/lora-r16
 python eval_lora.py --system lora --adapter outputs/lora-r16
 python eval_lora.py --system base
 python eval_lora.py --system rules --eval-file data/eval.jsonl   # reads $HARNESS_ROOT from the environment; no flag
+# OOD runs must pass --out explicitly: without it, results overwrite the
+# in-distribution files in eval/results/ (the default is results/<system>.json).
+python eval_lora.py --system lora --adapter outputs/lora-r16 --eval-file data/ood-eval.jsonl --out eval/results/lora-ood.json
+python eval_lora.py --system base --eval-file data/ood-eval.jsonl --out eval/results/base-ood.json
+python eval_lora.py --system rules --eval-file data/ood-eval.jsonl --out eval/results/rules-ood.json
+# build_ood_cases.py ran on a GPU host with the raw CSE-CIC-IDS2018 per-flow
+# CSVs, which are not in the repo.
 python derive_baseline.py --harness-root $HARNESS_ROOT
 python write_failure_analysis.py
 python -m pytest -q tests/
