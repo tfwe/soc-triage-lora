@@ -59,8 +59,9 @@ Generator safeguards:
 
 - Every synthetic target cites evidence whose quote is a verbatim substring of the rendered summary. This is asserted and enforced by tests.
 - Quotes contain no double quotes, backslashes, or control characters.
-- 35 of 60 synthetic IGNORE scenarios target external IPs, so `target_is_internal` does not predict the label. Across all IGNORE records, 38 of 67 are external.
-- 29 of 60 synthetic ISOLATE_HOST cases and 24 of 60 synthetic IGNORE cases carry only Windows events, so the model learns to cite Windows rows with simple quotes.
+- 41 of 60 synthetic IGNORE scenarios target external IPs, so `target_is_internal` does not predict the label. Across all IGNORE records, 47 of 67 are external.
+- 35 of 60 synthetic ISOLATE_HOST cases carry Windows event evidence (alongside syslog brute-force rows), and 25 carry only syslog and bash-history events. 22 of 60 synthetic IGNORE cases carry only Windows events (endpoint evidence all `windows_event`), so the model learns to cite Windows rows with simple quotes.
+- 16 of 60 synthetic IGNORE cases carry informational IDS alerts (ET INFO/POLICY, priority 3), 21 carry routine ASA Built/Teardown connection rows, and 22 external IGNORE cases have no endpoint events and cite flow evidence instead. 16 of 60 synthetic BLOCK_IP cases carry zeek flows, so evidence-occupancy features (alert presence, firewall rows, empty endpoints, flow absence) do not predict the BLOCK_IP label; a test enforces that no single feature or feature pair predicts BLOCK_IP at 0.90 precision and 0.90 recall.
 - Every synthetic case is cross-checked against the harness deterministic rules, with 180/180 agreement (DESIGN §4).
 
 ## Training
