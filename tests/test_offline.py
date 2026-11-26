@@ -265,6 +265,64 @@ def test_synthetic_quotes_pass_character_ban():
             assert not ban.search(item["quote"]), (r["case_id"], item["quote"])
 
 
+def test_synthetic_evidence_not_a_block_shortcut():
+    # Shortcut audit over the synthetic records. Each feature is an observable
+    # the model could key on; no single feature or pair may predict BLOCK_IP
+    # with precision >= 0.90 and recall >= 0.90, and the evidence must not be
+    # a function of the target's location alone.
+    import itertools
+    syn = [r for r in load_jsonl("train.jsonl") if r.get("source_dataset") == "synthetic"]
+    rows = []
+    for r in syn:
+        u = json.loads(r["messages"][1]["content"])
+        st = u["stats"]
+        rows.append({
+            "block": r["expected_decision"] == "BLOCK_IP",
+            "ignore": r["expected_decision"] == "IGNORE",
+            "external": not st["target_is_internal"],
+            "alerts": st["alerts_total"] > 0,
+            "firewall": len(u["firewall_events"]) > 0,
+            "endpoint": st["endpoint_events_total"] > 0,
+            "flows": st["flows_total"] > 0,
+            "external_ips": len(st["external_ips"]) > 0,
+        })
+    block = [x for x in rows if x["block"]]
+    ignore = [x for x in rows if x["ignore"]]
+    assert len(block) == 60 and len(ignore) == 60, (len(block), len(ignore))
+    ign_ext = [x for x in ignore if x["external"]]
+
+    assert sum(x["alerts"] for x in ignore) >= 15, "IGNORE alerts"
+    assert sum(x["alerts"] for x in ign_ext) >= 10, "external IGNORE alerts"
+    assert sum(x["firewall"] for x in ignore) >= 10, "IGNORE firewall rows"
+    assert sum(x["firewall"] for x in ign_ext) >= 5, "external IGNORE firewall rows"
+    assert sum(not x["endpoint"] for x in ign_ext) >= 10, "external IGNORE endpoint-empty"
+    assert sum(x["endpoint"] for x in block) >= 15, "BLOCK endpoint telemetry"
+    assert sum(x["flows"] for x in block) >= 15, "BLOCK flow-bearing"
+    assert sum(x["flows"] for x in ign_ext) >= 15, "external IGNORE flow-bearing"
+    assert sum(x["flows"] and x["external_ips"] for x in ign_ext) >= 15, "external IGNORE external_ips"
+
+    def p_r(pred):
+        tp = sum(1 for x in rows if pred(x) and x["block"])
+        fp = sum(1 for x in rows if pred(x) and not x["block"])
+        n_pred = tp + fp
+        return (tp / n_pred if n_pred else 0.0), tp / len(block)
+
+    feats = ["external", "alerts", "firewall", "endpoint", "flows", "external_ips"]
+    for f in feats:
+        for pol in (True, False):
+            prec, rec = p_r(lambda x, f=f, pol=pol: x[f] == pol)
+            assert not (prec >= 0.90 and rec >= 0.90), (f, pol, prec, rec)
+    for f, g in itertools.combinations(feats, 2):
+        for pf, pg in itertools.product((True, False), repeat=2):
+            prec, rec = p_r(lambda x, f=f, g=g, pf=pf, pg=pg: x[f] == pf and x[g] == pg)
+            assert not (prec >= 0.90 and rec >= 0.90), (f, pf, g, pg, prec, rec)
+
+    p, _ = p_r(lambda x: x["external"] and x["alerts"])
+    assert p < 0.85, ("P(BLOCK | external, alerts>0)", p)
+    p, _ = p_r(lambda x: x["external"] and not x["endpoint"])
+    assert p < 0.85, ("P(BLOCK | external, endpoint==0)", p)
+
+
 def test_eval_max_new_tokens_is_512():
     src = open("eval_lora.py", encoding="utf-8").read()
     assert "max_new_tokens=512" in src

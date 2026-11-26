@@ -99,6 +99,18 @@ IDS_MALWARE = [
     ("1:2024514", "ET MALWARE Possible Compromised Host - Outbound Connection"),
     ("1:2033088", "ET MALWARE Observed DNS Query for Known Malicious Domain"),
 ]
+# Informational/policy signatures: no malicious keyword, no PC_MARKERS, pr=3.
+IDS_BENIGN = [
+    ("1:2013504", "ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"),
+    ("1:2027863", "ET INFO Observed DNS Query to .cloud TLD"),
+    ("1:2030901", "ET INFO Observed TLS Certificate Renewal"),
+    ("1:2019401", "ET POLICY External IP Lookup Service"),
+]
+IGNORE_SHAPES = ("vpn", "backup", "patch", "crawler", "wintask", "winupdate", "ext_https_cdn", "benign_alert_noise")
+# Windows-only shapes get 34% (>= 15 of 60); ext_https_cdn is always external.
+IGNORE_WEIGHTS = (0.08, 0.06, 0.06, 0.08, 0.17, 0.17, 0.25, 0.13)
+NEW_IGNORE_SHAPES = ("ext_https_cdn", "benign_alert_noise")
+LEGACY_IGNORE = ("vpn", "backup", "patch", "crawler", "wintask", "winupdate")
 
 
 def _ts(base: int, step: float) -> str:
@@ -128,22 +140,17 @@ def make_scenario(rnd: random.Random, decision: str) -> dict:
     victim = rnd.choice(INT_POOL)
     host = rnd.choice(HOSTS)
     user = rnd.choice(USERS)
-    # Target choice must not be a function of the decision: otherwise
+    # Target choice must not be a function of the decision alone: otherwise
     # stats.target_is_internal becomes a perfect BLOCK_IP shortcut. BLOCK_IP
-    # cases target the attacker's external IP (harness convention). IGNORE
-    # cases target an external IP ~60% of the time (eval has 6/17 such cases);
-    # ISOLATE_HOST always targets the internal host.
-    if decision == "BLOCK_IP":
-        target = ext_ip
-    elif decision == "IGNORE":
-        target = ext_ip if rnd.random() < 0.6 else victim
-    else:
-        target = victim
+    # targets the attacker's IP; ISOLATE_HOST targets the host. IGNORE targets
+    # are chosen per shape in the IGNORE branch.
+    target = ext_ip if decision == "BLOCK_IP" else victim
     tag = f"{rnd.choice(['sysupd', 'cache', 'tmpwork', 'agent', 'svc'])}{rnd.randint(10, 99)}"
     base = 1778420744 + rnd.randint(0, 86400 * 30)
     events: list[dict] = []
     cid = f"SYN-{decision[:5].upper()}-{tag.upper()}-{rnd.randint(1000, 9999)}"
     pc_labels: list[str] = []
+    svc = ""
 
     def brutes(port: int, count: int, user_name: str):
         events.append({
@@ -181,6 +188,49 @@ def make_scenario(rnd: random.Random, decision: str) -> dict:
                 "state": "SF",
             })
 
+    def benign_sizes(n: int) -> list[int]:
+        # Heavy-tailed sizes: the rules' beacon test (max <= 2 * average) must stay false.
+        sizes = [rnd.randint(400, 2500) for _ in range(n)]
+        if max(sizes) <= 2.2 * sum(sizes) / n:
+            sizes = [2500] + [rnd.randint(400, 600) for _ in range(n - 1)]
+        rnd.shuffle(sizes)
+        return sizes
+
+    def zeek_benign_flows(count: int, ports=(443, 80, 53)) -> None:
+        # Ordinary outbound sessions from the victim to ext_ip, completed (SF).
+        start = base + rnd.randint(0, 3600)
+        for orig in benign_sizes(count):
+            events.append({
+                "src": "zeek_conn", "uid": f"C{rnd.randint(10**5, 10**6)}",
+                "ts": start + rnd.randint(0, 7200),
+                "orig_h": victim, "orig_p": rnd.randint(40000, 60000),
+                "resp_h": ext_ip, "resp_p": rnd.choice(ports),
+                "orig_bytes": orig, "resp_bytes": rnd.randint(1500, 45000), "state": "SF",
+            })
+
+    def fw_benign() -> None:
+        # ASA 302013 (Built) and 302014 (Teardown) for one benign outbound session.
+        port, sport = rnd.choice([443, 80]), rnd.randint(40000, 60000)
+        conn = rnd.randint(10000, 99999)
+        events.append({"src": "asa", "ts": _ts(base, rnd.randint(0, 7200)), "msg_id": "302013",
+                       "msg": f"Built outbound TCP connection {conn} for outside:{ext_ip}/{port} "
+                              f"to inside:{victim}/{sport}"})
+        events.append({"src": "asa", "ts": _ts(base, rnd.randint(7200, 9000)), "msg_id": "302014",
+                       "msg": f"Teardown TCP connection {conn} for outside:{ext_ip}/{port} "
+                              f"to inside:{victim}/{sport} duration 0:00:{rnd.randint(1, 59):02d} "
+                              f"bytes {rnd.randint(2000, 80000)} TCP FINs"})
+
+    def probe_flows(count: int) -> None:
+        # Inbound probes from the attacker: S0/REJ with no payload (BLOCK flow evidence).
+        for _ in range(count):
+            events.append({
+                "src": "zeek_conn", "uid": f"C{rnd.randint(10**5, 10**6)}",
+                "ts": base + rnd.randint(0, 3600),
+                "orig_h": ext_ip, "orig_p": rnd.randint(30000, 60000),
+                "resp_h": victim, "resp_p": rnd.choice([22, 445, 3389, 443]),
+                "orig_bytes": 0, "resp_bytes": 0, "state": rnd.choice(["S0", "REJ"]),
+            })
+
     exploit_msgs: set[str] = set()
     if decision == "BLOCK_IP":
         shape = rnd.choice(["scan", "brutefail", "exploit_denied"])
@@ -190,6 +240,8 @@ def make_scenario(rnd: random.Random, decision: str) -> dict:
             ids(rnd.choice(IDS_SCAN), count=rnd.randint(3, 8))
             for _ in range(3):
                 fw()
+            if rnd.random() < 0.5:
+                probe_flows(rnd.randint(3, 6))
         elif shape == "brutefail":
             brutes(22, rnd.randint(12, 30), user)
             ids(rnd.choice(IDS_SCAN), count=rnd.randint(2, 5))
@@ -200,6 +252,14 @@ def make_scenario(rnd: random.Random, decision: str) -> dict:
                 ids(sigpair, cls="Web Application Attack", pr=2)
             for _ in range(rnd.randint(2, 6)):
                 fw()
+            if rnd.random() < 0.5:
+                probe_flows(rnd.randint(3, 6))
+            if rnd.random() < 0.3:
+                for _ in range(rnd.randint(2, 4)):
+                    events.append({"src": "syslog", "host": host, "ts": _ts(base, rnd.randint(0, 600)),
+                                   "proc": "httpd",
+                                   "msg": f"GET /{rnd.choice(['admin', 'login.php', 'wp-login.php'])} "
+                                          f"{rnd.choice([403, 404])}"})
 
     elif decision == "ISOLATE_HOST":
         shape = rnd.choice(["linux", "windows"])
@@ -236,9 +296,17 @@ def make_scenario(rnd: random.Random, decision: str) -> dict:
                 })
         zeek_beacon(interval=rnd.choice([30, 60, 120]), count=rnd.randint(6, 14))
         ids(rnd.choice(IDS_MALWARE), cls="Command and Control", pr=1, count=rnd.randint(2, 4))
+        if rnd.random() < 0.25:
+            fw_benign()
 
     else:  # IGNORE
-        shape = rnd.choice(["vpn", "backup", "patch", "crawler", "wintask", "winupdate"])
+        shape = rnd.choices(IGNORE_SHAPES, weights=IGNORE_WEIGHTS)[0]
+        if shape == "ext_https_cdn":
+            target = ext_ip
+        elif shape in WIN_BENIGN_SHAPES:
+            target = ext_ip if rnd.random() < 0.4 else victim
+        else:
+            target = ext_ip if rnd.random() < 0.5 else victim
         if shape == "vpn":
             user = rnd.choice(USERS_SANDBOXED)
             brutes(rnd.choice([22, 3389]), rnd.randint(2, 3), user)
@@ -264,15 +332,54 @@ def make_scenario(rnd: random.Random, decision: str) -> dict:
                                base + 300, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f") + "Z",
                            "data": {"SubjectUserName": user,
                                     "CommandLine": "wuauclt.exe /detectnow /updatenow"}})
-        else:
+        elif shape == "crawler":
             for i in range(rnd.randint(3, 6)):
                 events.append({"src": "syslog", "host": host, "ts": _ts(base, i * 45), "proc": "httpd",
                                "msg": f"GET /public/{rnd.choice(['docs', 'blog', 'assets'])} 200"})
-        zeek_beacon(interval=300, count=3)
+        elif shape == "ext_https_cdn":
+            # No endpoint telemetry: benign flows to ext_ip, sometimes informational alerts or ASA rows.
+            zeek_benign_flows(rnd.randint(8, 25))
+            if rnd.random() < 0.5:
+                for sig in rnd.sample(IDS_BENIGN, rnd.randint(1, 3)):
+                    ids(sig, cls="Not Suspicious Traffic", pr=3)
+            if rnd.random() < 0.5:
+                for _ in range(rnd.randint(1, 3)):
+                    fw_benign()
+        else:  # benign_alert_noise
+            svc = rnd.choice(["httpd 200 responses", "yum security patch installs"])
+            for i in range(rnd.randint(2, 4)):
+                if svc.startswith("yum"):
+                    events.append({"src": "syslog", "host": host, "ts": _ts(base, i * 300), "proc": "yum",
+                                   "msg": f"Installed: security patch {rnd.randint(100, 999)}-{i}"})
+                else:
+                    events.append({"src": "syslog", "host": host, "ts": _ts(base, i * 45), "proc": "httpd",
+                                   "msg": f"GET /public/{rnd.choice(['docs', 'blog', 'assets'])} 200"})
+            zeek_benign_flows(rnd.randint(3, 6))
+            for sig in rnd.sample(IDS_BENIGN, rnd.randint(1, 4)):
+                ids(sig, cls="Not Suspicious Traffic", pr=3)
+            for _ in range(rnd.randint(1, 3)):
+                fw_benign()
+
+        # Benign evidence mixed into the legacy shapes; more often when the target is external.
+        if shape in LEGACY_IGNORE and rnd.random() < (0.6 if target == ext_ip else 0.35):
+            if rnd.random() < 0.6:
+                for sig in rnd.sample(IDS_BENIGN, rnd.randint(1, 2)):
+                    ids(sig, cls="Not Suspicious Traffic", pr=3)
+            if rnd.random() < 0.5:
+                for _ in range(rnd.randint(1, 2)):
+                    fw_benign()
+            if rnd.random() < 0.5:
+                zeek_benign_flows(rnd.randint(3, 8))
+        if shape not in NEW_IGNORE_SHAPES:
+            zeek_beacon(interval=300, count=3)
 
     return {"id": cid, "target": target, "events": events, "decision": decision, "shape": shape,
             "ext_ip": ext_ip, "victim": victim, "host": host, "user": user, "tag": tag, "pc_labels": pc_labels,
-            "exploit_msgs": sorted(exploit_msgs)}
+            "exploit_msgs": sorted(exploit_msgs),
+            "benign_ids": sorted({e["msg"] for e in events
+                                  if e["src"] == "ids" and e.get("cls") == "Not Suspicious Traffic"}),
+            "fw_benign": sum(1 for e in events if e["src"] == "asa" and e["msg_id"] == "302013"),
+            "svc": svc}
 
 
 def describe(scen: dict) -> str:
@@ -297,8 +404,15 @@ def describe(scen: dict) -> str:
         "crawler": f"ordinary web traffic (200 responses for public pages) on {host}",
         "wintask": f"a scheduled task named NightlyBackup-{scen['tag']} registered by {user} on {host}",
         "winupdate": f"a Windows Update client run (wuauclt.exe /detectnow) by {user} on {host}",
+        "ext_https_cdn": f"routine outbound HTTPS and HTTP sessions from {victim} to {ext} with ordinary response sizes and no endpoint activity",
+        "benign_alert_noise": f"routine {scen['svc']} on {host}",
     }[shape]
-    return f"Benign activity: {what}; no attack alerts and no post-compromise signal. Take no action."
+    extra = ""
+    if scen["benign_ids"]:
+        extra += f"; informational ET INFO/POLICY alerts for {ext} with no malicious signature"
+    if scen["fw_benign"]:
+        extra += "; ASA Built and Teardown entries for the outbound session"
+    return f"Benign activity: {what}{extra}; no attack alerts and no post-compromise signal. Take no action."
 
 
 # Characters that json.dumps escapes; a quote free of them is verbatim in messages[1].
@@ -351,12 +465,26 @@ def pick_evidence(scen: dict, summary: dict, content: str) -> list[dict]:
         add("endpoint_event", f"hostname = '{host}' AND event_data LIKE '%{q}%'" if q else "", q)
         add("alert", f"src_ip = '{ext}' AND msg LIKE '%MALWARE%'",
             _first(ext_alert_msgs, lambda f: "MALWARE" in f))
-    else:  # IGNORE: benign evidence is the routine endpoint line, if the case has one
+    else:  # IGNORE: endpoint, then an IDS_BENIGN alert, ASA Built, or the bare external peer
         if scen["shape"] in WIN_BENIGN_SHAPES:
             q = _first(ep_msgs, lambda f: any(m in f for m in WIN_BENIGN_MARKERS))
+            add("endpoint_event", f"hostname = '{host}' AND event_data LIKE '%{q}%'" if q else "", q)
         else:
-            q = _first(ep_msgs, lambda f: True)
-        add("endpoint_event", f"hostname = '{host}' AND event_data LIKE '%{q}%'" if q else "", q)
+            ep_q = _first(ep_msgs, lambda f: True)
+            alert_q = _first(ext_alert_msgs, lambda f: True)
+            fw_q = _first(fw_msgs, lambda f: ext in f and "Built" in f)
+            # An IPv4 address is under the 10-char fragment minimum sometimes, and it has no unsafe chars.
+            flow_q = ext if summary["stats"]["flows_total"] and ext in content else None
+            candidates = [
+                ("endpoint_event", f"hostname = '{host}' AND event_data LIKE '%{ep_q}%'" if ep_q else "", ep_q),
+                ("alert", f"src_ip = '{ext}'", alert_q),
+                ("firewall", f"message LIKE '%{ext}%' AND message LIKE '%Built%'", fw_q),
+                ("flow", f"src_ip = '{ext}' OR dest_ip = '{ext}'", flow_q),
+            ]
+            for etype, where, quote in candidates:
+                if quote and quote in content:
+                    add(etype, where, quote)
+                    break
     return items
 
 
@@ -366,6 +494,8 @@ def main(argv=None) -> int:
     parser.add_argument("--train-out", default="data/train.jsonl")
     parser.add_argument("--n-per-class", type=int, default=60)
     parser.add_argument("--seed", type=int, default=20261125)
+    parser.add_argument("--max-rules-disagree", type=int, default=0,
+                        help="rules-agreement gate: re-roll on disagreement, abort past this many (default 0)")
     parser.add_argument("--harness-root", default=None,
                         help="ai-triage-agent checkout (default: $HARNESS_ROOT)")
     args = parser.parse_args(argv)
@@ -401,7 +531,7 @@ def main(argv=None) -> int:
     # Idempotent: drop any previous synthetic records, keep the dev-only base.
     existing = [r for r in existing if r.get("source_dataset") != "synthetic"]
 
-    kept, dropped = [], 0
+    kept, dropped, disagree = [], 0, 0
     agree = Counter()  # (expected, rules decision) -> count
     for decision in ("BLOCK_IP", "ISOLATE_HOST", "IGNORE"):
         n_kept = 0
@@ -426,6 +556,14 @@ def main(argv=None) -> int:
             }
             verdict = rules_classify(scen["target"], db_path=db_path).decision
             agree[(decision, verdict)] += 1
+            if verdict != decision:
+                disagree += 1
+                print(f"[gen] rules disagree: shape={scen['shape']} case_id={scen['id']} "
+                      f"expected={decision} verdict={verdict}", file=sys.stderr)
+                if disagree > args.max_rules_disagree:
+                    raise SystemExit(f"[gen] aborting: {disagree} rules disagreements "
+                                     f"(cap {args.max_rules_disagree}); train file not written")
+                continue  # re-roll: the case is not kept
             rec = to_record(case, summary)
             rec["source_dataset"] = "synthetic"
             kept.append(rec)
@@ -438,7 +576,7 @@ def main(argv=None) -> int:
     print(f"[train] {len(records)} records after +{len(kept)} synthetic, {dropped} dropped")
     print(f"  decisions: {dict(Counter(r['expected_decision'] for r in records))}")
     n_agree = sum(v for (exp, got), v in agree.items() if exp == got)
-    print(f"[rules] agreement {n_agree}/{len(kept)} synthetic cases")
+    print(f"[rules] agreement {n_agree}/{len(kept)} synthetic cases, {disagree} re-rolled")
     for (exp, got), v in sorted(agree.items()):
         print(f"  expected {exp} -> rules {got}: {v}")
     return 0
