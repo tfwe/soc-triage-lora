@@ -1,0 +1,501 @@
+{
+  "system": "lora",
+  "summary": {
+    "n": 42,
+    "accuracy": 0.476,
+    "json_validity": 0.976,
+    "false_positive_rate": 0.905,
+    "missed_detection_rate": 0.143,
+    "evidence_recall": 0.268,
+    "evidence_recall_n": 41,
+    "p50_latency_ms": 5818.1,
+    "per_class": {
+      "BLOCK_IP": {
+        "n": 11,
+        "accuracy": 1.0
+      },
+      "IGNORE": {
+        "n": 21,
+        "accuracy": 0.095
+      },
+      "ISOLATE_HOST": {
+        "n": 10,
+        "accuracy": 0.7
+      }
+    },
+    "confusion": {
+      "BLOCK_IP->BLOCK_IP": 11,
+      "IGNORE->BLOCK_IP": 14,
+      "IGNORE->IGNORE": 2,
+      "IGNORE->ISOLATE_HOST": 5,
+      "ISOLATE_HOST->IGNORE": 2,
+      "ISOLATE_HOST->ISOLATE_HOST": 7,
+      "ISOLATE_HOST->None": 1
+    }
+  },
+  "rows": [
+    {
+      "case_id": "CIC2018-138-197-51-123",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 8594.0,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD14-2377\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-64-100",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 7127.1,
+      "tokens": 48,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"synthetic IGNORE scenario SYN-IGNOR-SYSUPD13-4273\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-64-103",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 8210.6,
+      "tokens": 84,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that is a source of 1000+ flows (172.31.64.103)\", \"evidence\": [{\"type\": \"network_traffic\", \"quote\": \"172.31.64.103\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-64-83",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 5154.2,
+      "tokens": 71,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears to be a compromised machine (C2 or lateral movement target)\", \"evidence\": [{\"type\": \"network_traffic\", \"quote\": \"172.31.64.83\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-66-25",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 8381.9,
+      "tokens": 71,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears to be a compromised machine (C2 or lateral movement target)\", \"evidence\": [{\"type\": \"network_traffic\", \"quote\": \"172.31.66.25\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-66-40",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 10071.7,
+      "tokens": 71,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears to be a compromised machine (C2 or lateral movement target)\", \"evidence\": [{\"type\": \"network_traffic\", \"quote\": \"172.31.66.40\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-66-58",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 9652.3,
+      "tokens": 48,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"synthetic IGNORE scenario SYN-IGNOR-SYSUPD13-4237\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-67-77",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 13209.7,
+      "tokens": 71,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears to be a compromised machine (C2 or lateral movement target)\", \"evidence\": [{\"type\": \"network_traffic\", \"quote\": \"172.31.67.77\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-10",
+      "expected": "ISOLATE_HOST",
+      "decision": null,
+      "correct": false,
+      "valid_json": false,
+      "evidence_recall": null,
+      "latency_ms": 53619.3,
+      "tokens": 512,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears in 100% of the 2000 flows (172.31.69.10)\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"172.31.69.10\"}, {\"type\": \"flow\", \"quote\": \"172.31.69.10\"}, {\"type\": \"flow\", \"quote\": \"172.31.69.10\"}, {\"type\": \"flow\", \"quote\": \"172.31.69.10\"}, {\"type\": \"flow\", \"quote\": \"172.31.69.10\"}, {\"type\": \"flow\", \"quote\": \"172.31.69.10\"",
+      "error": "invalid JSON: Expecting ',' delimiter: line 1 column 961 (char 960)"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-12",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 11023.4,
+      "tokens": 73,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears compromised (172.31.69.12)\", \"evidence\": [{\"type\": \"network_traffic\", \"quote\": \"172.31.69.12\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-14",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 17884.6,
+      "tokens": 134,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears in 100% of the 204.237.143.86 flows (100.0% of 204.237.143.86 flows are internal)\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"172.31.69.14:22005 -> 204.237.143.86:443\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-17",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 12311.3,
+      "tokens": 71,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears to be a compromised machine (C2 or lateral movement target)\", \"evidence\": [{\"type\": \"network_traffic\", \"quote\": \"172.31.69.17\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-23",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 57534.8,
+      "tokens": 512,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears in 100% of the 4000 flows (172.31.69.23), a common pattern for a compromised machine acting as a host or internal asset\", \"evidence\": [{\"type\": \"flow\", \"quote\": \"172.31.69.23\"}, {\"type\": \"flow\", \"quote\": \"172.31.69.23\"}, {\"type\": \"flow\", \"quote\": \"172.31.69.23\"}, {\"type\": \"flow\", \"quote\": \"172.31.69.23\"}, {\"ty"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-26",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 11453.3,
+      "tokens": 71,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears to be a compromised machine (C2 or lateral movement target)\", \"evidence\": [{\"type\": \"network_traffic\", \"quote\": \"172.31.69.26\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-29",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 9732.3,
+      "tokens": 73,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears compromised (172.31.69.29)\", \"evidence\": [{\"type\": \"network_traffic\", \"quote\": \"172.31.69.29\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-30",
+      "expected": "ISOLATE_HOST",
+      "decision": "IGNORE",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 8413.4,
+      "tokens": 46,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"synthetic IGNORE scenario SYN-IGNOR-AGENT13-5217\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-6",
+      "expected": "ISOLATE_HOST",
+      "decision": "IGNORE",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 7908.9,
+      "tokens": 48,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.9, \"rationale\": \"synthetic IGNORE scenario SYN-IGNOR-SYSUPD13-4417\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-8",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 11702.7,
+      "tokens": 70,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.9, \"rationale\": \"internal host that appears to be a compromised machine (C2 or lateral movement target)\", \"evidence\": [{\"type\": \"network_traffic\", \"quote\": \"172.31.69.8\"}]}\n"
+    },
+    {
+      "case_id": "CIC2018-18-216-200-189",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5783.5,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD13-6133\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-18-216-24-42",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5506.9,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-5173\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-18-218-11-51",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5532.7,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-1967\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-18-218-115-60",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5455.1,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-6197\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-18-218-229-235",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5713.3,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD13-4173\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-18-218-55-126",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5210.3,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-1717\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-18-219-211-138",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 3941.3,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD13-6173\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-18-219-32-43",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5428.5,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-1957\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-18-219-5-43",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5864.8,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD63-6173\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-18-219-9-1",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5515.3,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-1717\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-205-186-147-63",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5781.2,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD13-2387\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-209-85-202-94",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5705.7,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD13-6133\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-209-85-202-95",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5627.9,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD13-6173\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-209-85-203-95",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5908.4,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD14-2237\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-216-58-198-66",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5740.5,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD14-2337\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-216-58-198-78",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5620.7,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-1917\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-216-58-211-162",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5501.9,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-1917\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-216-58-211-174",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5099.1,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-1917\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-23-218-62-30",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 3122.1,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD13-6173\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-23-52-91-27",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 4801.8,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD63-2237\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-31-13-65-36",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 19246.4,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-1917\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-31-13-65-7",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5619.0,
+      "tokens": 47,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-AGENT13-1917\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-52-14-136-135",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5852.7,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD13-5267\", \"evidence\": []}\n"
+    },
+    {
+      "case_id": "CIC2018-64-30-228-118",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.0,
+      "latency_ms": 5650.3,
+      "tokens": 49,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.9, \"rationale\": \"synthetic BLOCK_IP scenario SYN-BLOCK-SYSUPD14-2377\", \"evidence\": []}\n"
+    }
+  ]
+}

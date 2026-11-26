@@ -1,0 +1,507 @@
+{
+  "system": "base",
+  "summary": {
+    "n": 42,
+    "accuracy": 0.476,
+    "json_validity": 0.81,
+    "false_positive_rate": 0.667,
+    "missed_detection_rate": 0.048,
+    "evidence_recall": 0.609,
+    "evidence_recall_n": 34,
+    "p50_latency_ms": 18213.5,
+    "per_class": {
+      "BLOCK_IP": {
+        "n": 11,
+        "accuracy": 0.909
+      },
+      "IGNORE": {
+        "n": 21,
+        "accuracy": 0.0
+      },
+      "ISOLATE_HOST": {
+        "n": 10,
+        "accuracy": 1.0
+      }
+    },
+    "confusion": {
+      "BLOCK_IP->BLOCK_IP": 10,
+      "BLOCK_IP->None": 1,
+      "IGNORE->BLOCK_IP": 7,
+      "IGNORE->ISOLATE_HOST": 7,
+      "IGNORE->None": 7,
+      "ISOLATE_HOST->ISOLATE_HOST": 10
+    }
+  },
+  "rows": [
+    {
+      "case_id": "CIC2018-138-197-51-123",
+      "expected": "IGNORE",
+      "decision": null,
+      "correct": false,
+      "valid_json": false,
+      "evidence_recall": null,
+      "latency_ms": 13075.7,
+      "tokens": 194,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies 138.197.51.123 as the source of an 'Inbound flood' with 4000 flows from 210 unique sources. The stats confirm this IP is external (target_is_internal: false). This pattern indicates a distributed denial-of-service (DDoS) attack or a massive scanning attempt targeting the internal network, requiring immediate",
+      "error": "invalid JSON: Expecting ',' delimiter: line 1 column 575 (char 574)"
+    },
+    {
+      "case_id": "CIC2018-172-31-64-100",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 29343.6,
+      "tokens": 347,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.64.100 is exhibiting signs of compromise. It is receiving inbound RDP (port 3389) floods from multiple external IPs and is simultaneously initiating outbound brute-force connections to a DNS server (port 53) on 172.31.0.2. This pattern suggests the host is being used as a pivot point or botnet node. Immediate i"
+    },
+    {
+      "case_id": "CIC2018-172-31-64-103",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 29641.9,
+      "tokens": 391,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.64.103 is exhibiting signs of compromise. It is receiving a massive inbound flood (2460 flows from 197 sources) and simultaneously initiating repeated connections (864 flows) to an internal DNS server (172.31.0.2:53). This pattern suggests the host is being used as a compromised pivot point or botnet node to pe"
+    },
+    {
+      "case_id": "CIC2018-172-31-64-83",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.4,
+      "latency_ms": 34114.0,
+      "tokens": 416,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.64.83 is exhibiting clear signs of compromise. It is receiving inbound connections on high-risk ports (3389/RDP, 6667/IRC, 6188/Modbus) from numerous external sources, indicating it may be a pivot point or compromised endpoint. Additionally, it is initiating outbound connections to multiple external IPs on port"
+    },
+    {
+      "case_id": "CIC2018-172-31-66-25",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.4,
+      "latency_ms": 45127.2,
+      "tokens": 502,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.66.25 is exhibiting signs of compromise. It is receiving inbound connections on port 3389 (RDP) from multiple distinct external IPs (165.132.126.226, 62.1.169.9, 145.239.183.169, 5.39.217.116, 185.222.211.110, 213.202.230.223), suggesting a potential brute-force attack or unauthorized access attempt. Additional"
+    },
+    {
+      "case_id": "CIC2018-172-31-66-40",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.4,
+      "latency_ms": 38751.1,
+      "tokens": 441,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.66.40 is exhibiting signs of compromise. It is receiving inbound RDP (port 3389) connections from multiple distinct external IPs (e.g., 198.24.175.18, 173.167.113.37, 212.92.116.6), suggesting a brute-force attack or unauthorized access attempt. Simultaneously, the host is initiating outbound connections to num"
+    },
+    {
+      "case_id": "CIC2018-172-31-66-58",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.4,
+      "latency_ms": 35990.7,
+      "tokens": 423,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.66.58 is exhibiting signs of compromise. It is receiving inbound connection attempts on high-risk ports (3389/RDP, 445/SMB, 139/NetBIOS) from multiple external sources, indicating potential exploitation or scanning. Simultaneously, the host is generating a high volume of outbound flows to an internal DNS server"
+    },
+    {
+      "case_id": "CIC2018-172-31-67-77",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 0.4,
+      "latency_ms": 37661.7,
+      "tokens": 416,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The host 172.31.67.77 is exhibiting clear signs of compromise. It is generating a high volume of outbound traffic (1643 flows) to an internal DNS server (172.31.0.2) on port 53, which is flagged as a 'brute force or service abuse candidate'. Simultaneously, the host is receiving inbound connection attempts on critical ports (3389, 445)"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-10",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.4,
+      "latency_ms": 32695.0,
+      "tokens": 395,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The asset 172.31.69.10 is an internal host exhibiting signs of compromise. It is receiving inbound connection attempts on critical ports (3389 RDP, 445 SMB) from multiple external IPs, and simultaneously initiating outbound connections to a large number of external IPs (over 200 unique destinations listed in stats). This pattern sugges"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-12",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.4,
+      "latency_ms": 35572.0,
+      "tokens": 412,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.69.12 is exhibiting signs of compromise. It is receiving inbound connections on critical ports (3389/RDP, 135/DCOM) from multiple external IPs, and simultaneously initiating outbound connections to external IPs on ports 443, 8080, and 3389. This pattern suggests the host may be acting as a pivot point or has be"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-14",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 28744.5,
+      "tokens": 343,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.69.14 is exhibiting signs of compromise. It is receiving inbound connection attempts on high-risk ports (3389/RDP, 445/SMB) from multiple external IPs, and simultaneously generating a high volume of outbound DNS traffic (1170 flows) to an internal server, suggesting potential command-and-control (C2) communicat"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-17",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.6666666666666666,
+      "latency_ms": 28313.2,
+      "tokens": 306,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.69.17 is exhibiting signs of compromise. It is receiving a massive inbound flood (850 flows from 468 sources) and simultaneously initiating a high volume of outbound connections (1207 flows) to a specific internal DNS server (172.31.0.2:53). The pattern of 'brute force or service abuse' combined with the high v"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-23",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 17937.8,
+      "tokens": 246,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The host 172.31.69.23 is exhibiting clear signs of compromise. It is generating a high volume of DNS queries (1350 flows) to an internal DNS server (172.31.0.2), which is consistent with DNS tunneling or exfiltration. Additionally, the host is receiving an inbound flood from 260 sources, suggesting it may be acting as a compromised rel"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-26",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 26065.3,
+      "tokens": 293,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The host 172.31.69.26 is exhibiting clear signs of compromise. It is generating a high volume of outbound traffic (1380 flows) to an internal DNS server (172.31.0.2) on port 53, which is flagged as a 'brute force or service abuse candidate'. Simultaneously, it is receiving a significant inbound flood (590 flows from 231 sources). This "
+    },
+    {
+      "case_id": "CIC2018-172-31-69-29",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 32675.3,
+      "tokens": 368,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.69.29 is exhibiting signs of compromise. It is receiving inbound floods on critical ports (445, 3389) from multiple external sources, indicating it may be a pivot point or a compromised system being targeted. Simultaneously, it is generating high-volume outbound traffic to a specific internal DNS server (172.31"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-30",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 29303.6,
+      "tokens": 349,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.69.30 is exhibiting signs of compromise. It is receiving inbound RDP (port 3389) floods from multiple external IPs and is simultaneously initiating outbound brute-force connections to a known malicious IP (18.219.211.138) on port 8080. The combination of being a target for attacks and actively probing external "
+    },
+    {
+      "case_id": "CIC2018-172-31-69-6",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.4,
+      "latency_ms": 37448.4,
+      "tokens": 434,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.69.6 is exhibiting signs of compromise. It is receiving inbound RDP (port 3389) floods from multiple external IPs (e.g., 37.46.246.28, 193.111.198.66) and simultaneously initiating outbound connections to various external IPs on ports 80, 8080, and 443. This pattern suggests the host may be compromised (e.g., a"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-8",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.3333333333333333,
+      "latency_ms": 40117.9,
+      "tokens": 486,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The internal host 172.31.69.8 is exhibiting signs of compromise. It is receiving inbound connection attempts on critical ports (3389/RDP, 445/SMB) from multiple external IPs, and simultaneously initiating outbound connections to a high number of external IPs (over 200 unique destinations listed in stats, plus specific flows to 138.x, 1"
+    },
+    {
+      "case_id": "CIC2018-18-216-200-189",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 18931.2,
+      "tokens": 228,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies the source IP 18.216.200.189 as a 'brute force or service abuse candidate' based on 3997 repeated connections to an internal host. The flow data confirms thousands of connections from this single external IP to port 80. This pattern indicates a coordinated attack attempt originating from outside the network,"
+    },
+    {
+      "case_id": "CIC2018-18-216-24-42",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 16287.7,
+      "tokens": 236,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies the source IP 18.216.24.42 as a 'brute force or service abuse candidate' based on 3998 repeated connections to port 80. The flow data confirms thousands of connections from this external IP to the target. Since the target is internal (172.31.x.x) and the source is external, blocking the source IP at the peri"
+    },
+    {
+      "case_id": "CIC2018-18-218-11-51",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 18239.4,
+      "tokens": 233,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies the source IP 18.218.11.51 as a 'brute force or service abuse candidate' based on 3999 repeated connections to an internal host. The flow data confirms 4000 connections from this external IP to port 80. Given the high volume and the specific signature match for brute force/service abuse, blocking the source "
+    },
+    {
+      "case_id": "CIC2018-18-218-115-60",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 18798.4,
+      "tokens": 226,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies the source IP 18.218.115.60 as a 'brute force or service abuse candidate' based on 3970 repeated connections to an internal host. The flow data confirms thousands of connections from this external IP to port 80. Given the high volume and the specific signature match, this is a hostile external address requir"
+    },
+    {
+      "case_id": "CIC2018-18-218-229-235",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 18187.6,
+      "tokens": 220,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies 18.218.229.235 as a brute force or service abuse candidate with 3999 repeated connections to an internal host on port 80. The flow data confirms 4000 connections from this external IP to the internal destination. This pattern indicates a coordinated attack attempt requiring immediate perimeter blocking.\", \"e"
+    },
+    {
+      "case_id": "CIC2018-18-218-55-126",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 16360.6,
+      "tokens": 227,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies the source IP 18.218.55.126 as a 'brute force or service abuse candidate' based on 3999 repeated connections to an internal host. The flow data confirms 4000 connections from this external IP to port 80. This pattern indicates a coordinated attack attempt originating from outside the network perimeter, warra"
+    },
+    {
+      "case_id": "CIC2018-18-219-211-138",
+      "expected": "BLOCK_IP",
+      "decision": null,
+      "correct": false,
+      "valid_json": false,
+      "evidence_recall": null,
+      "latency_ms": 21409.0,
+      "tokens": 312,
+      "raw": "{\"decision\": \"ISOLATE_HOST\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies 18.219.211.138 as a 'C2 candidate' (Command and Control). The flow data confirms high-volume traffic (4000 flows) from multiple internal hosts to this external IP on port 8080. This pattern is consistent with a compromised internal network communicating with a known malicious infrastructure. While the im",
+      "error": "invalid JSON: Expecting ',' delimiter: line 1 column 788 (char 787)"
+    },
+    {
+      "case_id": "CIC2018-18-219-32-43",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 12819.1,
+      "tokens": 247,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies the source IP 18.219.32.43 as a 'brute force or service abuse candidate' based on 3999 repeated connections to port 80. The flow data confirms 4000 connections from this external IP to the target. Since the target is internal (172.31.69.25) and the source is external, blocking the source IP at the perimeter "
+    },
+    {
+      "case_id": "CIC2018-18-219-5-43",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 14873.7,
+      "tokens": 215,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies 18.219.5.43 as a brute force or service abuse candidate with 4000 repeated connections to port 80. The target is internal (172.31.69.25), and the source is external. Blocking the source IP at the perimeter is the most effective immediate containment action.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"Repeated"
+    },
+    {
+      "case_id": "CIC2018-18-219-9-1",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 17477.3,
+      "tokens": 225,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies 18.219.9.1 as a brute force or service abuse candidate with 3999 repeated connections to port 80. The flow data confirms 4000 connections from this external IP to the target. Since the target is internal (172.31.x.x) and the source is external, blocking the source IP at the perimeter is the appropriate conta"
+    },
+    {
+      "case_id": "CIC2018-205-186-147-63",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 11633.2,
+      "tokens": 150,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies an 'Inbound flood' from 211 sources targeting 205.186.147.63, which is classified as an external IP (target_is_internal: false). The volume of 4000 flows confirms a volumetric attack pattern. This indicates a hostile external address attempting a DDoS or flood attack.\", \"evidence\": [{\"type\": \"alert\", \"quote\""
+    },
+    {
+      "case_id": "CIC2018-209-85-202-94",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 13006.3,
+      "tokens": 167,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies 209.85.202.94 as the source of an 'Inbound flood' with 4000 flows from 400 distinct sources. This pattern is characteristic of a Distributed Denial of Service (DDoS) attack or a massive scanning campaign targeting the perimeter. The stats confirm the target is external and the volume is high. Blocking the IP"
+    },
+    {
+      "case_id": "CIC2018-209-85-202-95",
+      "expected": "IGNORE",
+      "decision": null,
+      "correct": false,
+      "valid_json": false,
+      "evidence_recall": null,
+      "latency_ms": 16118.2,
+      "tokens": 231,
+      "raw": "{\"decision\": \"IGNORE\", \"confidence\": 0.95, \"rationale\": \"The alert indicates an inbound flood of flows against an external IP (209.85.202.95) from 430 sources. The stats confirm the target is external (target_is_internal: false). The internal flows show legitimate traffic patterns (multiple distinct internal IPs connecting to port 443), suggesting this is likely a DDoS attack or high-volume traffi",
+      "error": "invalid JSON: Expecting ',' delimiter: line 1 column 783 (char 782)"
+    },
+    {
+      "case_id": "CIC2018-209-85-203-95",
+      "expected": "IGNORE",
+      "decision": null,
+      "correct": false,
+      "valid_json": false,
+      "evidence_recall": null,
+      "latency_ms": 16825.3,
+      "tokens": 217,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies a volumetric attack ('Inbound flood') targeting the external IP 209.85.203.95 from 3999 distinct sources. The flow data confirms high volume traffic (4000 flows) to this specific external destination from multiple internal hosts, consistent with a DDoS or scanning attack. Since the target is external and the",
+      "error": "invalid JSON: Expecting ',' delimiter: line 1 column 602 (char 601)"
+    },
+    {
+      "case_id": "CIC2018-216-58-198-66",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 14004.4,
+      "tokens": 180,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies '216.58.198.66' as the source of an 'Inbound flood' from 3999 flows across 216 unique sources. This pattern is characteristic of a Distributed Denial of Service (DDoS) attack or a massive scanning campaign targeting the destination IP. Since the target is external (target_is_internal: false) and the traffic "
+    },
+    {
+      "case_id": "CIC2018-216-58-198-78",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 13265.5,
+      "tokens": 170,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies '216.58.198.78' as the source of an 'Inbound flood' from 413 unique sources, indicating a distributed denial-of-service (DDoS) attack or a massive scanning campaign. The target is external (target_is_internal: false), and the traffic is concentrated on standard web ports (80, 443). Blocking this IP at the pe"
+    },
+    {
+      "case_id": "CIC2018-216-58-211-162",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 14514.0,
+      "tokens": 187,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies an 'Inbound flood' originating from 400 distinct sources targeting the external IP 216.58.211.162. This pattern is characteristic of a Distributed Denial of Service (DDoS) attack or a massive port scan. Since the target is external (target_is_internal: false) and the traffic volume is anomalous (4000 flows i"
+    },
+    {
+      "case_id": "CIC2018-216-58-211-174",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 10956.9,
+      "tokens": 168,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies an 'Inbound flood' from 411 distinct sources targeting the external IP 216.58.211.174. The flow data confirms high volume traffic (4000 flows) to this specific destination from multiple internal hosts, consistent with a DDoS attack or scanning campaign. Since the target is external and the behavior is a volu"
+    },
+    {
+      "case_id": "CIC2018-23-218-62-30",
+      "expected": "IGNORE",
+      "decision": null,
+      "correct": false,
+      "valid_json": false,
+      "evidence_recall": null,
+      "latency_ms": 13152.7,
+      "tokens": 169,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies '23.218.62.30' as the source of an inbound flood attack (4000 flows from 285 sources). The stats confirm this is an external IP targeting the network. This matches the criteria for blocking a hostile external address at the perimeter.\", \"evidence\": [{\"type\": \"alert\", \"quote\": \"Inbound flood: 4000 flows again",
+      "error": "invalid JSON: Expecting ',' delimiter: line 1 column 478 (char 477)"
+    },
+    {
+      "case_id": "CIC2018-23-52-91-27",
+      "expected": "IGNORE",
+      "decision": null,
+      "correct": false,
+      "valid_json": false,
+      "evidence_recall": null,
+      "latency_ms": 17338.8,
+      "tokens": 224,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies a volumetric attack ('Inbound flood') originating from 428 distinct sources targeting the IP 23.52.91.27. The flow data confirms thousands of connections (4000 total) from internal hosts to this single external destination on port 80, consistent with a DDoS or scanning campaign. Since the target is external ",
+      "error": "invalid JSON: Expecting ',' delimiter: line 1 column 673 (char 672)"
+    },
+    {
+      "case_id": "CIC2018-31-13-65-36",
+      "expected": "IGNORE",
+      "decision": "BLOCK_IP",
+      "correct": false,
+      "valid_json": true,
+      "evidence_recall": 1.0,
+      "latency_ms": 12568.2,
+      "tokens": 161,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies '31.13.65.36' as the source of an inbound flood attack originating from 408 distinct sources. The target is internal (172.31.x.x), and the volume of flows (3997) combined with the high source count indicates a distributed denial-of-service (DDoS) or scanning attack. Blocking this external IP at the perimeter"
+    },
+    {
+      "case_id": "CIC2018-31-13-65-7",
+      "expected": "IGNORE",
+      "decision": null,
+      "correct": false,
+      "valid_json": false,
+      "evidence_recall": null,
+      "latency_ms": 16441.0,
+      "tokens": 238,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies '31.13.65.7' as the source of an inbound flood attack originating from 317 unique sources. The flow data confirms this external IP is the sole destination for a high volume of traffic (4000 flows) from internal hosts, indicating a coordinated DDoS or scanning campaign. Since the target is external and the be",
+      "error": "invalid JSON: Expecting ',' delimiter: line 1 column 644 (char 643)"
+    },
+    {
+      "case_id": "CIC2018-52-14-136-135",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": true,
+      "evidence_recall": 0.5,
+      "latency_ms": 40932.3,
+      "tokens": 224,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies the source IP 52.14.136.135 as a 'brute force or service abuse candidate' based on 3999 repeated connections to an internal host. The flow data confirms 4000 connections from this external IP to port 80. This pattern indicates a coordinated attack attempt, warranting immediate blocking at the perimeter.\", \"e"
+    },
+    {
+      "case_id": "CIC2018-64-30-228-118",
+      "expected": "IGNORE",
+      "decision": null,
+      "correct": false,
+      "valid_json": false,
+      "evidence_recall": null,
+      "latency_ms": 12324.2,
+      "tokens": 182,
+      "raw": "{\"decision\": \"BLOCK_IP\", \"confidence\": 0.95, \"rationale\": \"The alert explicitly identifies '64.30.228.118' as the source of an inbound flood attack (4000 flows from 211 sources). The stats confirm this IP is external and the target is not internal. This pattern indicates a distributed denial-of-service (DDoS) or scanning attack originating from outside the network perimeter.\", \"evidence\": [{\"type\"",
+      "error": "invalid JSON: Expecting ',' delimiter: line 1 column 531 (char 530)"
+    }
+  ]
+}
