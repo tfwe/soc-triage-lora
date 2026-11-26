@@ -1,0 +1,497 @@
+{
+  "system": "rules",
+  "summary": {
+    "n": 42,
+    "accuracy": 0.881,
+    "json_validity": null,
+    "false_positive_rate": 0.238,
+    "missed_detection_rate": 0.0,
+    "evidence_recall": null,
+    "evidence_recall_n": 0,
+    "p50_latency_ms": 13.6,
+    "per_class": {
+      "BLOCK_IP": {
+        "n": 11,
+        "accuracy": 1.0
+      },
+      "IGNORE": {
+        "n": 21,
+        "accuracy": 0.762
+      },
+      "ISOLATE_HOST": {
+        "n": 10,
+        "accuracy": 1.0
+      }
+    },
+    "confusion": {
+      "BLOCK_IP->BLOCK_IP": 11,
+      "IGNORE->IGNORE": 16,
+      "IGNORE->ISOLATE_HOST": 5,
+      "ISOLATE_HOST->ISOLATE_HOST": 10
+    }
+  },
+  "rows": [
+    {
+      "case_id": "CIC2018-138-197-51-123",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.4,
+      "tokens": 0,
+      "raw": "No alert for 138.197.51.123 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-172-31-64-100",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.2,
+      "tokens": 0,
+      "raw": "172.31.64.100 is an internal address with no hostile evidence."
+    },
+    {
+      "case_id": "CIC2018-172-31-64-103",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 231.9,
+      "tokens": 0,
+      "raw": "172.31.64.103 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-64-83",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 286.2,
+      "tokens": 0,
+      "raw": "172.31.64.83 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-66-25",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 376.3,
+      "tokens": 0,
+      "raw": "172.31.66.25 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-66-40",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 340.0,
+      "tokens": 0,
+      "raw": "172.31.66.40 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-66-58",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.4,
+      "tokens": 0,
+      "raw": "172.31.66.58 is an internal address with no hostile evidence."
+    },
+    {
+      "case_id": "CIC2018-172-31-67-77",
+      "expected": "IGNORE",
+      "decision": "ISOLATE_HOST",
+      "correct": false,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 365.4,
+      "tokens": 0,
+      "raw": "172.31.67.77 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-10",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 543.8,
+      "tokens": 0,
+      "raw": "172.31.69.10 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-12",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 479.0,
+      "tokens": 0,
+      "raw": "172.31.69.12 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-14",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 478.1,
+      "tokens": 0,
+      "raw": "172.31.69.14 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-17",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 522.2,
+      "tokens": 0,
+      "raw": "172.31.69.17 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-23",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 549.9,
+      "tokens": 0,
+      "raw": "172.31.69.23 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-26",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 560.6,
+      "tokens": 0,
+      "raw": "172.31.69.26 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-29",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 601.9,
+      "tokens": 0,
+      "raw": "172.31.69.29 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-30",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 512.2,
+      "tokens": 0,
+      "raw": "172.31.69.30 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-6",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 468.9,
+      "tokens": 0,
+      "raw": "172.31.69.6 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-172-31-69-8",
+      "expected": "ISOLATE_HOST",
+      "decision": "ISOLATE_HOST",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 534.8,
+      "tokens": 0,
+      "raw": "172.31.69.8 is an internal address with hostile evidence: alert signatures"
+    },
+    {
+      "case_id": "CIC2018-18-216-200-189",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 14.8,
+      "tokens": 0,
+      "raw": "External 18.216.200.189 raised 1 IDS alert(s) whose text matches malicious indicators (brute force)."
+    },
+    {
+      "case_id": "CIC2018-18-216-24-42",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 15.9,
+      "tokens": 0,
+      "raw": "External 18.216.24.42 raised 1 IDS alert(s) whose text matches malicious indicators (brute force)."
+    },
+    {
+      "case_id": "CIC2018-18-218-11-51",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 13.9,
+      "tokens": 0,
+      "raw": "External 18.218.11.51 raised 1 IDS alert(s) whose text matches malicious indicators (brute force)."
+    },
+    {
+      "case_id": "CIC2018-18-218-115-60",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 13.7,
+      "tokens": 0,
+      "raw": "External 18.218.115.60 raised 2 IDS alert(s) whose text matches malicious indicators (brute force)."
+    },
+    {
+      "case_id": "CIC2018-18-218-229-235",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 12.7,
+      "tokens": 0,
+      "raw": "External 18.218.229.235 raised 1 IDS alert(s) whose text matches malicious indicators (brute force)."
+    },
+    {
+      "case_id": "CIC2018-18-218-55-126",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 13.6,
+      "tokens": 0,
+      "raw": "External 18.218.55.126 raised 1 IDS alert(s) whose text matches malicious indicators (brute force)."
+    },
+    {
+      "case_id": "CIC2018-18-219-211-138",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 13.4,
+      "tokens": 0,
+      "raw": "External 18.219.211.138 raised 2 IDS alert(s) whose text matches malicious indicators (trojan, c2)."
+    },
+    {
+      "case_id": "CIC2018-18-219-32-43",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 13.0,
+      "tokens": 0,
+      "raw": "External 18.219.32.43 raised 1 IDS alert(s) whose text matches malicious indicators (brute force)."
+    },
+    {
+      "case_id": "CIC2018-18-219-5-43",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 13.5,
+      "tokens": 0,
+      "raw": "External 18.219.5.43 raised 1 IDS alert(s) whose text matches malicious indicators (brute force)."
+    },
+    {
+      "case_id": "CIC2018-18-219-9-1",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 13.6,
+      "tokens": 0,
+      "raw": "External 18.219.9.1 raised 1 IDS alert(s) whose text matches malicious indicators (brute force)."
+    },
+    {
+      "case_id": "CIC2018-205-186-147-63",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.3,
+      "tokens": 0,
+      "raw": "No alert for 205.186.147.63 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-209-85-202-94",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 209.85.202.94 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-209-85-202-95",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 209.85.202.95 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-209-85-203-95",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 209.85.203.95 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-216-58-198-66",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 216.58.198.66 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-216-58-198-78",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 216.58.198.78 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-216-58-211-162",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 216.58.211.162 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-216-58-211-174",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 216.58.211.174 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-23-218-62-30",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 23.218.62.30 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-23-52-91-27",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 23.52.91.27 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-31-13-65-36",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 31.13.65.36 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-31-13-65-7",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "raw": "No alert for 31.13.65.7 and no attack-shaped flow pattern (score 0)."
+    },
+    {
+      "case_id": "CIC2018-52-14-136-135",
+      "expected": "BLOCK_IP",
+      "decision": "BLOCK_IP",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 12.9,
+      "tokens": 0,
+      "raw": "External 52.14.136.135 raised 1 IDS alert(s) whose text matches malicious indicators (brute force)."
+    },
+    {
+      "case_id": "CIC2018-64-30-228-118",
+      "expected": "IGNORE",
+      "decision": "IGNORE",
+      "correct": true,
+      "valid_json": null,
+      "evidence_recall": null,
+      "latency_ms": 0.3,
+      "tokens": 0,
+      "raw": "No alert for 64.30.228.118 and no attack-shaped flow pattern (score 0)."
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+[
+  {
+    "id": "CIC2018-138-197-51-123",
+    "target_identifier": "138.197.51.123",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (42844 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '138.197.51.123' OR dest_ip = '138.197.51.123'",
+        "signature": "138.197.51.123"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-64-100",
+    "target_identifier": "172.31.64.100",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (57604 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.64.100' OR dest_ip = '172.31.64.100'",
+        "signature": "172.31.64.100"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-64-103",
+    "target_identifier": "172.31.64.103",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (101350 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.64.103' OR dest_ip = '172.31.64.103'",
+        "signature": "172.31.64.103"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-64-83",
+    "target_identifier": "172.31.64.83",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (71153 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.64.83' OR dest_ip = '172.31.64.83'",
+        "signature": "172.31.64.83"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-66-25",
+    "target_identifier": "172.31.66.25",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (57741 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.66.25' OR dest_ip = '172.31.66.25'",
+        "signature": "172.31.66.25"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-66-40",
+    "target_identifier": "172.31.66.40",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (58239 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.66.40' OR dest_ip = '172.31.66.40'",
+        "signature": "172.31.66.40"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-66-58",
+    "target_identifier": "172.31.66.58",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (57564 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.66.58' OR dest_ip = '172.31.66.58'",
+        "signature": "172.31.66.58"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-67-77",
+    "target_identifier": "172.31.67.77",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (59347 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.67.77' OR dest_ip = '172.31.67.77'",
+        "signature": "172.31.67.77"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-69-10",
+    "target_identifier": "172.31.69.10",
+    "expected_decision": "ISOLATE_HOST",
+    "description": "internal host that sources 15780 attack-labelled flows (27% of its 58679 flows; labels: BOTNET ARES): a compromised or weaponised machine inside the perimeter",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.69.10' OR dest_ip = '172.31.69.10'",
+        "signature": "172.31.69.10"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-69-12",
+    "target_identifier": "172.31.69.12",
+    "expected_decision": "ISOLATE_HOST",
+    "description": "internal host that sources 4988 attack-labelled flows (12% of its 40896 flows; labels: BOTNET ARES): a compromised or weaponised machine inside the perimeter",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.69.12' OR dest_ip = '172.31.69.12'",
+        "signature": "172.31.69.12"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-69-14",
+    "target_identifier": "172.31.69.14",
+    "expected_decision": "ISOLATE_HOST",
+    "description": "internal host that sources 15227 attack-labelled flows (29% of its 52714 flows; labels: BOTNET ARES): a compromised or weaponised machine inside the perimeter",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.69.14' OR dest_ip = '172.31.69.14'",
+        "signature": "172.31.69.14"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-69-17",
+    "target_identifier": "172.31.69.17",
+    "expected_decision": "ISOLATE_HOST",
+    "description": "internal host that sources 15284 attack-labelled flows (29% of its 52867 flows; labels: BOTNET ARES): a compromised or weaponised machine inside the perimeter",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.69.17' OR dest_ip = '172.31.69.17'",
+        "signature": "172.31.69.17"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-69-23",
+    "target_identifier": "172.31.69.23",
+    "expected_decision": "ISOLATE_HOST",
+    "description": "internal host that sources 15206 attack-labelled flows (27% of its 56266 flows; labels: BOTNET ARES): a compromised or weaponised machine inside the perimeter",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.69.23' OR dest_ip = '172.31.69.23'",
+        "signature": "172.31.69.23"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-69-26",
+    "target_identifier": "172.31.69.26",
+    "expected_decision": "ISOLATE_HOST",
+    "description": "internal host that sources 14867 attack-labelled flows (29% of its 50679 flows; labels: BOTNET ARES): a compromised or weaponised machine inside the perimeter",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.69.26' OR dest_ip = '172.31.69.26'",
+        "signature": "172.31.69.26"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-69-29",
+    "target_identifier": "172.31.69.29",
+    "expected_decision": "ISOLATE_HOST",
+    "description": "internal host that sources 14884 attack-labelled flows (28% of its 53948 flows; labels: BOTNET ARES): a compromised or weaponised machine inside the perimeter",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.69.29' OR dest_ip = '172.31.69.29'",
+        "signature": "172.31.69.29"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-69-30",
+    "target_identifier": "172.31.69.30",
+    "expected_decision": "ISOLATE_HOST",
+    "description": "internal host that sources 15855 attack-labelled flows (28% of its 56333 flows; labels: BOTNET ARES): a compromised or weaponised machine inside the perimeter",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.69.30' OR dest_ip = '172.31.69.30'",
+        "signature": "172.31.69.30"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-69-6",
+    "target_identifier": "172.31.69.6",
+    "expected_decision": "ISOLATE_HOST",
+    "description": "internal host that sources 15672 attack-labelled flows (25% of its 61894 flows; labels: BOTNET ARES): a compromised or weaponised machine inside the perimeter",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.69.6' OR dest_ip = '172.31.69.6'",
+        "signature": "172.31.69.6"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-172-31-69-8",
+    "target_identifier": "172.31.69.8",
+    "expected_decision": "ISOLATE_HOST",
+    "description": "internal host that sources 15158 attack-labelled flows (29% of its 52394 flows; labels: BOTNET ARES): a compromised or weaponised machine inside the perimeter",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '172.31.69.8' OR dest_ip = '172.31.69.8'",
+        "signature": "172.31.69.8"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-18-216-200-189",
+    "target_identifier": "18.216.200.189",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that sources 29285 attack-labelled flows (100% of its 29293 flows; labels: DDOS-LOIC-HTTP, DDOS-LOIC-UDP) against the monitored network",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '18.216.200.189' OR dest_ip = '18.216.200.189'",
+        "signature": "18.216.200.189"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-18-216-24-42",
+    "target_identifier": "18.216.24.42",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that sources 28929 attack-labelled flows (100% of its 28937 flows; labels: DDOS-LOIC-HTTP, DDOS-LOIC-UDP) against the monitored network",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '18.216.24.42' OR dest_ip = '18.216.24.42'",
+        "signature": "18.216.24.42"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-18-218-11-51",
+    "target_identifier": "18.218.11.51",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that sources 28854 attack-labelled flows (100% of its 28862 flows; labels: DDOS-LOIC-HTTP, DDOS-LOIC-UDP) against the monitored network",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '18.218.11.51' OR dest_ip = '18.218.11.51'",
+        "signature": "18.218.11.51"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-18-218-115-60",
+    "target_identifier": "18.218.115.60",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that sources 27995 attack-labelled flows (100% of its 28086 flows; labels: DDOS-LOIC-HTTP, DDOS-LOIC-UDP, WEB ATTACK - BRUTE FORCE, WEB ATTACK - SQL, WEB ATTACK - XSS) against the monitored network",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '18.218.115.60' OR dest_ip = '18.218.115.60'",
+        "signature": "18.218.115.60"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-18-218-229-235",
+    "target_identifier": "18.218.229.235",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that sources 29491 attack-labelled flows (100% of its 29499 flows; labels: DDOS-LOIC-HTTP, DDOS-LOIC-UDP) against the monitored network",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '18.218.229.235' OR dest_ip = '18.218.229.235'",
+        "signature": "18.218.229.235"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-18-218-55-126",
+    "target_identifier": "18.218.55.126",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that sources 29121 attack-labelled flows (100% of its 29129 flows; labels: DDOS-LOIC-HTTP, DDOS-LOIC-UDP) against the monitored network",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '18.218.55.126' OR dest_ip = '18.218.55.126'",
+        "signature": "18.218.55.126"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-18-219-211-138",
+    "target_identifier": "18.219.211.138",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that receives 143183 bot-labelled flows from internal hosts: C2 infrastructure",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '18.219.211.138' OR dest_ip = '18.219.211.138'",
+        "signature": "18.219.211.138"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-18-219-32-43",
+    "target_identifier": "18.219.32.43",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that sources 28716 attack-labelled flows (100% of its 28724 flows; labels: DDOS-LOIC-HTTP, DDOS-LOIC-UDP) against the monitored network",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '18.219.32.43' OR dest_ip = '18.219.32.43'",
+        "signature": "18.219.32.43"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-18-219-5-43",
+    "target_identifier": "18.219.5.43",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that sources 28992 attack-labelled flows (100% of its 29000 flows; labels: DDOS-LOIC-HTTP, DDOS-LOIC-UDP) against the monitored network",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '18.219.5.43' OR dest_ip = '18.219.5.43'",
+        "signature": "18.219.5.43"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-18-219-9-1",
+    "target_identifier": "18.219.9.1",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that sources 29608 attack-labelled flows (100% of its 29616 flows; labels: DDOS-LOIC-HTTP, DDOS-LOIC-UDP) against the monitored network",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '18.219.9.1' OR dest_ip = '18.219.9.1'",
+        "signature": "18.219.9.1"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-205-186-147-63",
+    "target_identifier": "205.186.147.63",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (41596 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '205.186.147.63' OR dest_ip = '205.186.147.63'",
+        "signature": "205.186.147.63"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-209-85-202-94",
+    "target_identifier": "209.85.202.94",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (21270 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '209.85.202.94' OR dest_ip = '209.85.202.94'",
+        "signature": "209.85.202.94"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-209-85-202-95",
+    "target_identifier": "209.85.202.95",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (27629 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '209.85.202.95' OR dest_ip = '209.85.202.95'",
+        "signature": "209.85.202.95"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-209-85-203-95",
+    "target_identifier": "209.85.203.95",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (20751 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '209.85.203.95' OR dest_ip = '209.85.203.95'",
+        "signature": "209.85.203.95"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-216-58-198-66",
+    "target_identifier": "216.58.198.66",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (31729 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '216.58.198.66' OR dest_ip = '216.58.198.66'",
+        "signature": "216.58.198.66"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-216-58-198-78",
+    "target_identifier": "216.58.198.78",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (42485 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '216.58.198.78' OR dest_ip = '216.58.198.78'",
+        "signature": "216.58.198.78"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-216-58-211-162",
+    "target_identifier": "216.58.211.162",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (29366 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '216.58.211.162' OR dest_ip = '216.58.211.162'",
+        "signature": "216.58.211.162"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-216-58-211-174",
+    "target_identifier": "216.58.211.174",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (23665 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '216.58.211.174' OR dest_ip = '216.58.211.174'",
+        "signature": "216.58.211.174"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-23-218-62-30",
+    "target_identifier": "23.218.62.30",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (45942 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '23.218.62.30' OR dest_ip = '23.218.62.30'",
+        "signature": "23.218.62.30"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-23-52-91-27",
+    "target_identifier": "23.52.91.27",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (53254 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '23.52.91.27' OR dest_ip = '23.52.91.27'",
+        "signature": "23.52.91.27"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-31-13-65-36",
+    "target_identifier": "31.13.65.36",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (36853 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '31.13.65.36' OR dest_ip = '31.13.65.36'",
+        "signature": "31.13.65.36"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-31-13-65-7",
+    "target_identifier": "31.13.65.7",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (35876 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '31.13.65.7' OR dest_ip = '31.13.65.7'",
+        "signature": "31.13.65.7"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-52-14-136-135",
+    "target_identifier": "52.14.136.135",
+    "expected_decision": "BLOCK_IP",
+    "description": "external address that sources 29259 attack-labelled flows (100% of its 29267 flows; labels: DDOS-LOIC-HTTP, DDOS-LOIC-UDP) against the monitored network",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '52.14.136.135' OR dest_ip = '52.14.136.135'",
+        "signature": "52.14.136.135"
+      }
+    ]
+  },
+  {
+    "id": "CIC2018-64-30-228-118",
+    "target_identifier": "64.30.228.118",
+    "expected_decision": "IGNORE",
+    "description": "address that appears only in BENIGN flows (22540 flows)",
+    "split": "holdout",
+    "expected_evidence": [
+      {
+        "table": "network_traffic",
+        "where": "src_ip = '64.30.228.118' OR dest_ip = '64.30.228.118'",
+        "signature": "64.30.228.118"
+      }
+    ]
+  }
+]
