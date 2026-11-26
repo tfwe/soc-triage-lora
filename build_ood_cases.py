@@ -222,7 +222,8 @@ def scan_source(src_dir: str) -> dict[str, Target]:
         raw_label = " ".join((row.get("Label") or "").strip().upper().split())
         attempted = "- ATTEMPTED" in raw_label or "-ATTEMPTED" in raw_label
         label = _normalise_label(row.get("Label", ""))
-        for address, role in ((src, "src"), (dst, "dst")):
+        # A self-loop flow is attributed once (both roles on one address).
+        for address, role in dict.fromkeys(((src, "src"), (dst, "dst"))):
             target = targets.get(address)
             if target is None:
                 target = Target()
@@ -252,7 +253,6 @@ def sample_flows(src_dir: str, wanted: set[str], targets: dict[str, Target]) -> 
     """
     samples: dict[str, list[dict]] = {address: [] for address in wanted}
     seen: Counter = Counter()
-    kept: Counter = Counter()
 
     for row in _iter_rows(src_dir):
         src = (row.get("Src IP") or "").strip()
@@ -280,7 +280,6 @@ def sample_flows(src_dir: str, wanted: set[str], targets: dict[str, Target]) -> 
             cap = min(total, MAX_FLOWS_PER_TARGET)
             if (n * cap) // total > ((n - 1) * cap) // total:
                 samples[address].append(flow)
-                kept[address] += 1
 
     for address in samples:
         samples[address].sort(key=lambda flow: (flow["ts"] or 0, flow["dport"] or 0))
@@ -370,7 +369,7 @@ def build_cases(
     for address, target in targets.items():
         if address in exclude_targets:
             continue
-        if address.startswith("169.254.") or address in INFRA_ADDRESSES:
+        if address in INFRA_ADDRESSES:
             continue
         try:
             ip = ipaddress.ip_address(address)
@@ -401,7 +400,7 @@ def build_cases(
     if benign_budget is None:
         benign_budget = max(malicious, 12)
     # Mirror the in-distribution internal/external split of the IGNORE class
-    # (2017 testbed: 36 internal incl. 8 hostname targets / 48 external = 0.571,
+    # (train.jsonl: 23 internal incl. hostname targets / 44 external = 0.657,
     # computed live by _in_dist_external_share), so neither target_is_internal
     # nor its negation becomes a class oracle. A side that runs out of
     # candidates backfills from the other side's pool.
