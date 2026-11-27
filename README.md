@@ -44,7 +44,7 @@ File layout:
 - The seven scripts above
 - `data/train.jsonl`, `data/eval.jsonl`
 - `eval/results/`: four result JSON files (`lora`, `base`, `rules`, `baseline-35b`), `train-meta.json`, and two reports
-- `tests/`: `test_offline.py` (26 offline tests), run in CI via `.github/workflows/ci.yml` on pytest
+- `tests/`: `test_offline.py` (32 offline tests), run in CI via `.github/workflows/ci.yml` on pytest
 
 ## Training data
 
@@ -92,10 +92,12 @@ Invalid JSON is treated as no provable action: it is excluded from the false-pos
 
 Failure modes for the LoRA system, from `eval/results/failure-analysis.md`:
 
-- IGNORE→ISOLATE_HOST, 4 cases: benign internal scanner and admin-SSH activity that trips IDS signatures (CASE-025, CASE-026, CIC-192-168-10-255, CIC-192-168-10-3)
-- ISOLATE_HOST→IGNORE, 3 cases: benign-looking Windows binaries (CASE-003, CASE-010, CASE-013)
+- IGNORE→ISOLATE_HOST, 7 cases: benign internal scanner, RDP-admin and password-typo activity that trips IDS signatures (CASE-025, CASE-026, CASE-029, CASE-031, CIC-162-208-22-34, CIC-192-168-10-255, CIC-192-168-10-3)
+- ISOLATE_HOST→IGNORE, 3 cases: benign-looking Windows binaries and a mail gateway (CASE-003, CASE-010, CASE-011)
 - BLOCK_IP→IGNORE, 2 cases (CASE-006, CASE-019)
+- BLOCK_IP→ISOLATE_HOST, 2 cases (CASE-018, CASE-021)
 - IGNORE→BLOCK_IP, 1 case (CASE-007-EXT-VPN)
+- ISOLATE_HOST→invalid JSON, 1 case (CASE-009)
 
 The 35B baseline is agentic, with a maximum of 12 tool turns. Its records under `eval/results/baseline-35b.json` are derived from the harness's own recordings. It is not a like-for-like comparison with the single-turn systems.
 

@@ -214,6 +214,9 @@ def test_no_personal_paths_in_sources():
     # Machine-specific defaults must not ship. data/ is skipped: it holds simulated
     # attacker/victim log lines (fictional hosts and users in bash history), not paths
     # to this machine. This file is skipped because it spells out the patterns.
+    # eval/results/ is skipped for the same reason: the recorded raw model outputs
+    # quote those simulated log lines verbatim, so they carry fictional home paths
+    # that are corpus content, not machine defaults.
     offenders = []
     for dirpath, dirnames, filenames in os.walk(REPO):
         rel_dir = os.path.relpath(dirpath, REPO)
@@ -223,6 +226,8 @@ def test_no_personal_paths_in_sources():
                 continue
             path = os.path.join(dirpath, name)
             if os.path.relpath(path, REPO) == os.path.join("tests", "test_offline.py"):
+                continue
+            if os.path.relpath(path, REPO).startswith(os.path.join("eval", "results") + os.sep):
                 continue
             try:
                 text = open(path, encoding="utf-8").read()
