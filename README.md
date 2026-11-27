@@ -14,7 +14,7 @@ Every response is a single JSON object containing the decision and evidence cita
 
 ## Systems compared
 
-Results are from `eval/results/summary.md` on 45 held-out eval cases.
+Results are from `eval/results/summary.md` on 45 held-out eval cases. Each row above is pinned to a committed result JSON: `eval/results/lora.json`, `eval/results/base.json`, `eval/results/rules.json`, and `eval/results/baseline-35b.json` (the 35B rows are its `golden` and `holdout` blocks). The numbers in this table match those files byte for byte.
 
 | System | N | Accuracy | JSON validity | Evidence recall | False-positive rate | Missed detections | p50 latency |
 |---|---|---|---|---|---|---|---|
